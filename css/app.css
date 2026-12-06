@@ -1,0 +1,230 @@
+/* ==========================================================================
+   SOMELIA Craft — Deep Cabernet Burgundy & Brushed Copper Design System
+   ========================================================================== */
+:root {
+  --sr-cream: #FBF8F4;
+  --sr-surface: #F4EDE5;
+  --sr-burgundy: #4A1C28;
+  --sr-burgundy-dark: #36121C;
+  --sr-copper: #D9A86C;
+  --sr-copper-text: #9A632C;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F4EDE5; }
+::-webkit-scrollbar-thumb { background: #B8834A; border-radius: 6px; }
+html.dark ::-webkit-scrollbar-track { background: #181314; }
+
+/* Scroll Reveal */
+.sr-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Terroir Marquee Ticker */
+@keyframes srMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.sr-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: srMarquee 32s linear infinite;
+}
+.sr-marquee-track:hover { animation-play-state: paused; }
+
+/* Shimmer CTA */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: srShimmer 4.5s ease-in-out infinite;
+}
+.btn-shimmer:hover::after { animation-duration: 1.7s; }
+.btn-shimmer:disabled::after { display: none; }
+
+@keyframes srShimmer {
+  0%, 58% { left: -120%; }
+  100% { left: 160%; }
+}
+
+/* Price Count-Up Flash */
+@keyframes srPriceGlow {
+  0% { transform: scale(1); text-shadow: none; }
+  45% { transform: scale(1.045); text-shadow: 0 0 20px rgba(217, 168, 108, 0.72); }
+  100% { transform: scale(1); text-shadow: none; }
+}
+.calc-price-flash {
+  display: inline-block;
+  animation: srPriceGlow 0.42s ease-out;
+}
+
+/* Error Shake */
+@keyframes srShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.input-shake {
+  animation: srShake 0.38s ease-in-out;
+}
+
+/* Animated Extra Option Cards */
+.calc-option-card {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease;
+}
+.calc-option-card:hover { transform: translateY(-1px); }
+.calc-option-card.is-checked {
+  border-color: #C48E54;
+  background: linear-gradient(135deg, #FDF8F2 0%, #F7EBDD 100%);
+  box-shadow: 0 6px 18px rgba(74, 28, 40, 0.12);
+}
+html.dark .calc-option-card.is-checked {
+  background: linear-gradient(135deg, #321C22 0%, #26161B 100%);
+  border-color: #D9A86C;
+}
+
+.calc-option-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid #D7CEC6;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+html.dark .calc-option-check {
+  background: #181314;
+  border-color: #4A3D40;
+}
+.calc-option-card.is-checked .calc-option-check {
+  background-color: #4A1C28;
+  border-color: #4A1C28;
+  transform: scale(1.06);
+}
+.calc-check-path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+}
+.calc-option-card.is-checked .calc-check-path { stroke-dashoffset: 0; }
+
+/* Selected Extras Slide-In */
+@keyframes srExtraIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.calc-extra-item {
+  animation: srExtraIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.calc-extra-item.is-leaving { opacity: 0; transform: translateX(8px); }
+
+/* Ambient Glow on Dark Summary Panel */
+.calc-summary-panel::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 168, 108, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Smooth Collapsible Delivery Fields */
+.delivery-fields-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, margin-top 0.26s ease;
+}
+.delivery-fields-collapse > div { overflow: hidden; }
+.delivery-fields-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+/* Range Slider */
+.somelia-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #4A1C28 0%, #4A1C28 var(--slider-progress, 75%), #E8DFD6 var(--slider-progress, 75%), #E8DFD6 100%);
+  cursor: pointer;
+}
+html.dark .somelia-range-slider {
+  background: linear-gradient(to right, #D9A86C 0%, #D9A86C var(--slider-progress, 75%), #3B2F32 var(--slider-progress, 75%), #3B2F32 100%);
+}
+.somelia-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #4A1C28;
+  border: 3px solid #D9A86C;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Score Ring */
+.score-ring-progress {
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cart Drawer & Modal Transitions */
+.sr-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sr-drawer-backdrop.is-open .sr-drawer-panel {
+  transform: translateX(0);
+}
+.sr-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sr-modal-backdrop.is-open .sr-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Swiper custom controls */
+.reviews-swiper .swiper-pagination-bullet-active {
+  background: #D9A86C;
+  width: 24px;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-reveal { opacity: 1; transform: none; transition: none; }
+  .btn-shimmer::after, .calc-price-flash, .input-shake, .sr-marquee-track { animation: none; }
+  .calc-option-card, .delivery-fields-collapse, .score-ring-progress { transition: none; }
+}

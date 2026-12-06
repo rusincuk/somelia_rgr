@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог крафтових сирів, локальних вин та готових дегустаційних сетів SOMELIA Craft.">
+  <title>SOMELIA Craft — Каталог крафту</title>
+  <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-project/catalog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOMELIA Craft — Каталог крафтових сирів і вин">
+  <meta property="og:description" content="Фільтрація, пошук та миттєве додавання обраних крафтових позицій до кошика.">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-project/assets/images/cheese_hutsul.png">
+  <meta property="og:url" content="https://rusincuk.github.io/somelia-sr-project/catalog.html">
+  <meta name="theme-color" content="#4A1C28">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="bg-[#FBF8F4] dark:bg-[#181314] text-[#221A1B] dark:text-stone-100 font-sans antialiased flex flex-col min-h-screen transition-colors duration-200">
+
+  <header class="sticky top-0 z-50 bg-[#FBF8F4]/90 dark:bg-[#181314]/90 backdrop-blur-md border-b border-[#EADFD5] dark:border-[#2E2527]" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="SOMELIA Craft — На головну">
+        <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="38" height="38" class="w-9 h-9 object-contain">
+        <span class="font-serif font-bold text-2xl tracking-wide text-[#4A1C28] dark:text-[#D9A86C]">SOMELIA <span class="font-normal italic text-lg opacity-80">Craft</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#F4EDE5] dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] text-xs lg:text-sm font-medium" aria-label="Головна навігація">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Головна</a>
+        <a href="catalog.html" class="px-4 py-1.5 rounded-full bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] font-semibold" aria-current="page">Каталог</a>
+        <a href="planner.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Підбір і калькулятор</a>
+        <a href="about.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Про нас</a>
+        <a href="contacts.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="w-9 h-9 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-[#4A1C28] dark:text-[#D9A86C] flex items-center justify-center cursor-pointer"></button>
+        <button type="button" data-cart-open class="relative px-3.5 py-2 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-xs font-semibold cursor-pointer">
+          <span>Кошик</span>
+          <span data-cart-count class="hidden ml-1.5 px-1.5 py-0.5 rounded-full bg-[#4A1C28] dark:bg-[#D9A86C] text-[#D9A86C] dark:text-[#36121C] text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" id="sr-mobile-toggle" class="md:hidden p-2 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] cursor-pointer" aria-expanded="false" aria-controls="sr-mobile-menu" aria-label="Меню">☰</button>
+      </div>
+    </div>
+    <div id="sr-mobile-menu" class="hidden md:hidden border-t border-[#EADFD5] dark:border-[#2E2527] bg-[#FBF8F4] dark:bg-[#181314] px-4 py-4 space-y-2">
+      <a href="index.html" class="block px-3 py-2 rounded-xl">Головна</a>
+      <a href="catalog.html" class="block px-3 py-2 rounded-xl bg-[#F4EDE5] dark:bg-[#241D1F] font-semibold">Каталог</a>
+      <a href="planner.html" class="block px-3 py-2 rounded-xl">Підбір і калькулятор</a>
+      <a href="about.html" class="block px-3 py-2 rounded-xl">Про нас</a>
+      <a href="contacts.html" class="block px-3 py-2 rounded-xl">Контакти</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">КРАФТОВА КОЛЕКЦІЯ</span>
+        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-[#4A1C28] dark:text-white mt-2 mb-3">Каталог крафтових терруарів</h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">Обирайте категорію, шукайте за смаковими нотами та додавайте улюблені позиції до кошика.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="bg-white dark:bg-[#241D1F] rounded-3xl border border-[#E5D7CB] dark:border-[#362B2E] p-4 sm:p-5 mb-6 space-y-4 shadow-sm">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Категорії каталогу">
+          <button type="button" data-cat-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#E5D7CB] dark:border-[#362B2E] bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] cursor-pointer">Усі позиції</button>
+          <button type="button" data-cat-filter="cheese" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#E5D7CB] dark:border-[#362B2E] bg-white text-stone-700 dark:bg-[#241D1F] dark:text-stone-200 cursor-pointer">Сири</button>
+          <button type="button" data-cat-filter="wine" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#E5D7CB] dark:border-[#362B2E] bg-white text-stone-700 dark:bg-[#241D1F] dark:text-stone-200 cursor-pointer">Вина</button>
+          <button type="button" data-cat-filter="set" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#E5D7CB] dark:border-[#362B2E] bg-white text-stone-700 dark:bg-[#241D1F] dark:text-stone-200 cursor-pointer">Готові сети</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input type="search" id="sr-catalog-search" placeholder="Пошук за назвою або смаковою нотою..." aria-label="Пошук у каталозі" class="px-4 py-2.5 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-[#FBF8F4] dark:bg-[#181314] text-sm">
+          <select id="sr-catalog-region" aria-label="Фільтр за регіоном" class="px-4 py-2.5 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-[#FBF8F4] dark:bg-[#181314] text-sm">
+            <option value="all">Усі регіони України</option>
+            <option value="Карпати">Карпати</option>
+            <option value="Закарпаття">Закарпаття</option>
+            <option value="Полтавщина">Полтавщина</option>
+            <option value="Одещина">Одещина</option>
+            <option value="Бессарабія">Бессарабія</option>
+          </select>
+          <select id="sr-catalog-sort" aria-label="Сортування" class="px-4 py-2.5 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-[#FBF8F4] dark:bg-[#181314] text-sm">
+            <option value="match">За рейтингом Match Score</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="sr-catalog-status" class="text-xs font-medium text-stone-500 dark:text-stone-400 mb-6" aria-live="polite"></p>
+      <div id="sr-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </main>
+
+  <footer class="bg-[#1B0D11] text-stone-300 py-12 border-t border-[#4A1C28]" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs">
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="30" height="30" class="w-7 h-7">
+          <span class="font-serif font-bold text-xl text-[#D9A86C]">SOMELIA Craft</span>
+        </div>
+        <p class="text-stone-400 leading-relaxed max-w-xs">Авторська платформа українського крафтового сиру та локального вина.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Навігація</div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="index.html" class="hover:text-[#D9A86C]">Головна</a>
+          <a href="catalog.html" class="hover:text-[#D9A86C]">Каталог</a>
+          <a href="planner.html" class="hover:text-[#D9A86C]">Підбір і калькулятор</a>
+          <a href="about.html" class="hover:text-[#D9A86C]">Про нас</a>
+          <a href="contacts.html" class="hover:text-[#D9A86C]">Контакти</a>
+        </div>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Дегустаційний простір</div>
+        <p class="text-stone-400">м. Київ, вул. Спаська, 12 • Щодня 10:00–21:00</p>
+        <p class="text-stone-500 pt-1">© 2026 SOMELIA Craft • Русинчук Юлія (ПП-25)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="sr-cart-drawer" class="sr-drawer-backdrop fixed inset-0 z-[1000] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex justify-end" role="dialog" aria-modal="true" aria-label="Кошик" aria-hidden="true">
+    <div class="sr-drawer-panel w-full max-w-md bg-white dark:bg-[#241D1F] h-full shadow-2xl flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
+          <h2 class="font-serif font-bold text-xl text-[#4A1C28] dark:text-[#D9A86C]">Ваш дегустаційний кошик</h2>
+          <button type="button" id="sr-cart-close" class="w-8 h-8 rounded-full border border-stone-300 dark:border-stone-700 cursor-pointer" aria-label="Закрити">✕</button>
+        </div>
+        <div id="sr-cart-items" class="mt-4 space-y-3 max-h-[62vh] overflow-y-auto"></div>
+        <p id="sr-cart-notice" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold"></p>
+      </div>
+      <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span>Разом:</span>
+          <span id="sr-cart-total" class="font-serif text-xl text-[#4A1C28] dark:text-[#D9A86C]">0 грн</span>
+        </div>
+        <button type="button" id="sr-cart-checkout" class="w-full py-3 rounded-xl bg-[#4A1C28] dark:bg-[#D9A86C] text-white dark:text-[#36121C] font-bold text-sm cursor-pointer disabled:opacity-50">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/layout.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+</body>
+</html>

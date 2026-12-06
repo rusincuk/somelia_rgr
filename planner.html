@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інтерактивний Майстер підбору пари (Match Score) та Калькулятор дегустаційного сету з вибором дати й доставкою на дім.">
+  <title>SOMELIA Craft — Підбір пари та калькулятор дегустації</title>
+  <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-project/planner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOMELIA Craft — Підбір пари та калькулятор">
+  <meta property="og:description" content="Створіть ідеальне поєднання крафтового сиру та вина, розрахуйте бюджет і замовте доставку на дім.">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-project/assets/images/hero_wine_cheese.webp">
+  <meta property="og:url" content="https://rusincuk.github.io/somelia-sr-project/planner.html">
+  <meta name="theme-color" content="#4A1C28">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="bg-[#FBF8F4] dark:bg-[#181314] text-[#221A1B] dark:text-stone-100 font-sans antialiased flex flex-col min-h-screen transition-colors duration-200">
+
+  <header class="sticky top-0 z-50 bg-[#FBF8F4]/90 dark:bg-[#181314]/90 backdrop-blur-md border-b border-[#EADFD5] dark:border-[#2E2527]" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="SOMELIA Craft — На головну">
+        <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="38" height="38" class="w-9 h-9 object-contain">
+        <span class="font-serif font-bold text-2xl tracking-wide text-[#4A1C28] dark:text-[#D9A86C]">SOMELIA <span class="font-normal italic text-lg opacity-80">Craft</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#F4EDE5] dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] text-xs lg:text-sm font-medium" aria-label="Головна навігація">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Головна</a>
+        <a href="catalog.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Каталог</a>
+        <a href="planner.html" class="px-4 py-1.5 rounded-full bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] font-semibold" aria-current="page">Підбір і калькулятор</a>
+        <a href="about.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Про нас</a>
+        <a href="contacts.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C]">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="w-9 h-9 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-[#4A1C28] dark:text-[#D9A86C] flex items-center justify-center cursor-pointer"></button>
+        <button type="button" data-cart-open class="relative px-3.5 py-2 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-xs font-semibold cursor-pointer">
+          <span>Кошик</span>
+          <span data-cart-count class="hidden ml-1.5 px-1.5 py-0.5 rounded-full bg-[#4A1C28] dark:bg-[#D9A86C] text-[#D9A86C] dark:text-[#36121C] text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" id="sr-mobile-toggle" class="md:hidden p-2 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] cursor-pointer" aria-expanded="false" aria-controls="sr-mobile-menu" aria-label="Меню">☰</button>
+      </div>
+    </div>
+    <div id="sr-mobile-menu" class="hidden md:hidden border-t border-[#EADFD5] dark:border-[#2E2527] bg-[#FBF8F4] dark:bg-[#181314] px-4 py-4 space-y-2">
+      <a href="index.html" class="block px-3 py-2 rounded-xl">Головна</a>
+      <a href="catalog.html" class="block px-3 py-2 rounded-xl">Каталог</a>
+      <a href="planner.html" class="block px-3 py-2 rounded-xl bg-[#F4EDE5] dark:bg-[#241D1F] font-semibold">Підбір і калькулятор</a>
+      <a href="about.html" class="block px-3 py-2 rounded-xl">Про нас</a>
+      <a href="contacts.html" class="block px-3 py-2 rounded-xl">Контакти</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-14 space-y-16">
+    <!-- 1. PAIRING WIZARD -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="sr-wizard-title">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">МАЙСТЕР ПІДБОРУ • MATCH SCORE</span>
+        <h1 id="sr-wizard-title" class="font-serif font-bold text-4xl sm:text-5xl text-[#4A1C28] dark:text-white mt-2 mb-3">Твій шлях до ідеальної пари</h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">Оберіть сир або вино, задайте смаковий профіль і отримайте персональний гастрономічний дует.</p>
+      </div>
+
+      <div class="bg-white dark:bg-[#241D1F] rounded-3xl border border-[#E5D7CB] dark:border-[#362B2E] shadow-xl p-6 sm:p-10">
+        <form id="sr-wizard-form" class="space-y-8">
+          <!-- Step 1 -->
+          <div>
+            <h2 class="font-serif font-bold text-2xl text-[#4A1C28] dark:text-[#D9A86C] mb-4">1. З чого починаємо?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <button type="button" data-wizard-mode="cheese" aria-pressed="true" class="p-4 rounded-2xl border-2 border-[#4A1C28] dark:border-[#D9A86C] bg-[#FDF9EF] dark:bg-[#3D1B22] text-left cursor-pointer transition-all">
+                <div class="font-serif font-bold text-lg text-[#4A1C28] dark:text-white">У мене є сир</div>
+                <div class="text-xs text-stone-500 dark:text-stone-300 mt-1">Знайдемо ідеальне вино</div>
+              </button>
+              <button type="button" data-wizard-mode="wine" aria-pressed="false" class="p-4 rounded-2xl border-2 border-stone-200 dark:border-stone-800 text-left cursor-pointer transition-all">
+                <div class="font-serif font-bold text-lg text-[#4A1C28] dark:text-white">У мене є вино</div>
+                <div class="text-xs text-stone-500 dark:text-stone-300 mt-1">Підберемо крафтовий сир</div>
+              </button>
+              <button type="button" data-wizard-mode="free" aria-pressed="false" class="p-4 rounded-2xl border-2 border-stone-200 dark:border-stone-800 text-left cursor-pointer transition-all">
+                <div class="font-serif font-bold text-lg text-[#4A1C28] dark:text-white">Повна свобода</div>
+                <div class="text-xs text-stone-500 dark:text-stone-300 mt-1">Пошук серед 36 комбінацій</div>
+              </button>
+            </div>
+            <div id="sr-picker-wrap"></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div>
+            <h2 class="font-serif font-bold text-2xl text-[#4A1C28] dark:text-[#D9A86C] mb-4">2. Смаковий профіль та інтенсивність</h2>
+            <div id="sr-wizard-flavors" class="flex flex-wrap gap-2 mb-5">
+              <button type="button" data-flavor="Горіховий" aria-pressed="true" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] cursor-pointer">Горіховий</button>
+              <button type="button" data-flavor="Пряний" aria-pressed="true" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] cursor-pointer">Пряний</button>
+              <button type="button" data-flavor="Вершковий" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-white dark:bg-[#181314] text-stone-700 dark:text-stone-200 cursor-pointer">Вершковий</button>
+              <button type="button" data-flavor="Фруктовий" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-white dark:bg-[#181314] text-stone-700 dark:text-stone-200 cursor-pointer">Фруктовий</button>
+              <button type="button" data-flavor="Землистий" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-white dark:bg-[#181314] text-stone-700 dark:text-stone-200 cursor-pointer">Землистий</button>
+              <button type="button" data-flavor="Мінеральний" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-white dark:bg-[#181314] text-stone-700 dark:text-stone-200 cursor-pointer">Мінеральний</button>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="sr-intensity-slider" class="text-sm font-semibold">Інтенсивність:</label>
+              <span id="sr-intensity-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#F4EDE5] dark:bg-stone-800 text-[#4A1C28] dark:text-[#D9A86C]">Виразний</span>
+            </div>
+            <input type="range" id="sr-intensity-slider" min="1" max="5" step="0.1" value="4" class="somelia-range-slider">
+          </div>
+
+          <!-- Step 3 -->
+          <div>
+            <h2 class="font-serif font-bold text-2xl text-[#4A1C28] dark:text-[#D9A86C] mb-4">3. Бажаний терруар</h2>
+            <div id="sr-wizard-regions" class="flex flex-wrap gap-2">
+              <button type="button" data-region="Карпати" aria-pressed="true" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] cursor-pointer">Карпати</button>
+              <button type="button" data-region="Закарпаття" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">Закарпаття</button>
+              <button type="button" data-region="Полтавщина" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">Полтавщина</button>
+              <button type="button" data-region="Одещина" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">Одещина</button>
+              <button type="button" data-region="any" aria-pressed="false" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">Будь-який регіон</button>
+            </div>
+          </div>
+
+          <!-- Submit & Preview -->
+          <div class="pt-6 border-t border-[#E5D7CB] dark:border-[#362B2E] text-center space-y-4">
+            <div id="sr-live-preview" class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#F4EDE5] dark:bg-[#181314] border border-[#E5D7CB] dark:border-[#362B2E]"></div>
+            <div>
+              <button type="submit" id="sr-wizard-submit" class="btn-shimmer px-8 py-3.5 rounded-full bg-[#D9A86C] hover:bg-[#C79357] text-[#36121C] font-bold text-base shadow-lg cursor-pointer">Розрахувати ідеальну пару (Match Score) →</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Saved Pairs Pill Bar -->
+        <div class="mt-6 pt-5 border-t border-[#E5D7CB] dark:border-[#362B2E]">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Ваші збережені пари:</div>
+          <div id="sr-saved-pairs-list" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Inline Result -->
+      <div id="sr-wizard-result" class="hidden mt-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#4A1C28] via-[#36121C] to-[#1D0E12] text-white border border-[#D9A86C]/35 shadow-2xl" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. TASTING CALCULATOR -->
+    <section id="sr-calculator" class="py-14 bg-[#F4EDE5] dark:bg-[#20191B] border-t border-[#E5D7CB] dark:border-[#32272A]" aria-labelledby="sr-calc-title">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sr-reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">КОНФІГУРАТОР ПОДІЇ</span>
+          <h2 id="sr-calc-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#4A1C28] dark:text-white mt-2 mb-2">Калькулятор дегустаційного сету</h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">Розрахуйте вартість, вагу сирів, пляшки вина, дату та оформіть доставку на дім.</p>
+        </div>
+
+        <div class="sr-reveal bg-white dark:bg-[#241D1F] rounded-3xl border border-[#E5D7CB] dark:border-[#362B2E] shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Controls -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="guests-count" class="text-sm font-bold">1. Кількість гостей <span class="text-red-500">*</span></label>
+                <span class="text-xs text-stone-500 font-mono">1–50 осіб</span>
+              </div>
+              <input type="number" id="guests-count" min="1" max="50" value="4" step="1" class="w-full px-4 py-3 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] font-semibold">
+              <p id="guests-error" class="hidden text-xs font-semibold text-red-600 mt-1.5" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="tasting-format" class="block text-sm font-bold mb-1.5">2. Рівень дегустаційного сету</label>
+              <select id="tasting-format" class="w-full px-4 py-3 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                <option value="350">Класичний сет (3 крафтові сири + молоде сухе вино) — 350 грн / ос.</option>
+                <option value="590" selected>Преміум витриманий (5 авторських сирів + вино Reserve) — 590 грн / ос.</option>
+                <option value="890">Гран Резерв (7 елітних сирів + колекційне вино) — 890 грн / ос.</option>
+              </select>
+            </div>
+
+            <div class="space-y-2.5">
+              <span class="block text-sm font-bold">3. Додаткові опції</span>
+              <label class="calc-option-card flex items-center gap-3 p-3.5 rounded-xl border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">
+                <input type="checkbox" id="opt-sommelier" class="sr-only">
+                <span class="calc-option-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5"><path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#D9A86C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="flex-1 text-sm font-medium">Послуги сертифікованого сомельє (2 год)</span>
+                <span class="text-xs font-bold px-2 py-1 rounded bg-[#F4EDE5] dark:bg-stone-800">+1 500 грн</span>
+              </label>
+              <label class="calc-option-card flex items-center gap-3 p-3.5 rounded-xl border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">
+                <input type="checkbox" id="opt-oak-box" class="sr-only">
+                <span class="calc-option-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5"><path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#D9A86C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="flex-1 text-sm font-medium">Подарунковий дубовий бокс та ніж</span>
+                <span class="text-xs font-bold px-2 py-1 rounded bg-[#F4EDE5] dark:bg-stone-800">+600 грн</span>
+              </label>
+              <label class="calc-option-card flex items-center gap-3 p-3.5 rounded-xl border border-[#E5D7CB] dark:border-[#362B2E] cursor-pointer">
+                <input type="checkbox" id="opt-delivery" class="sr-only">
+                <span class="calc-option-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5"><path class="calc-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.4" stroke="#D9A86C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="flex-1 text-sm font-medium">Експрес-доставка у термобоксі</span>
+                <span class="text-xs font-bold px-2 py-1 rounded bg-[#F4EDE5] dark:bg-stone-800">+250 грн</span>
+              </label>
+            </div>
+
+            <!-- Step 4: Date & Time -->
+            <div>
+              <label for="tasting-date" class="block text-sm font-bold mb-2">4. Дата та час подачі <span class="text-red-500">*</span></label>
+              <input type="date" id="tasting-date" class="w-full px-4 py-3 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] font-semibold">
+              <p id="date-error" class="hidden text-xs font-semibold text-red-600 mt-1.5" role="alert"></p>
+              <div id="tasting-time-slots" class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Часові слоти">
+                <button type="button" data-time-slot="12:00–15:00" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#DFD2C6] dark:border-[#3A2E31] cursor-pointer">12:00–15:00</button>
+                <button type="button" data-time-slot="15:00–18:00" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#DFD2C6] dark:border-[#3A2E31] cursor-pointer">15:00–18:00</button>
+                <button type="button" data-time-slot="18:00–21:00" aria-pressed="true" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#DFD2C6] dark:border-[#3A2E31] bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] cursor-pointer">18:00–21:00</button>
+                <button type="button" data-time-slot="21:00–23:00" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#DFD2C6] dark:border-[#3A2E31] cursor-pointer">21:00–23:00</button>
+              </div>
+            </div>
+
+            <!-- Step 5: Pickup / Home Delivery -->
+            <div>
+              <span class="block text-sm font-bold mb-2.5">5. Отримання та доставка на дім</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" id="delivery-mode-pickup" aria-pressed="true" class="p-3.5 rounded-xl border-2 border-[#C9A44C] bg-[#FDF9EF] dark:bg-[#321C22] text-left cursor-pointer">
+                  <div class="text-sm font-bold">Самовивіз</div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400">Київ, вул. Спаська, 12 • Безкоштовно</div>
+                </button>
+                <button type="button" id="delivery-mode-home" aria-pressed="false" class="p-3.5 rounded-xl border-2 border-stone-200 dark:border-stone-700 text-left cursor-pointer">
+                  <div class="text-sm font-bold">Доставка на дім</div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400">У термобоксі кур'єром • +250 грн</div>
+                </button>
+              </div>
+              <p id="pickup-info-note" class="text-xs text-stone-500 dark:text-stone-400 mt-2">Пункт видачі: м. Київ, вул. Спаська, 12 (10:00–21:00).</p>
+
+              <div id="home-delivery-fields" class="delivery-fields-collapse">
+                <div>
+                  <div class="p-4 rounded-2xl bg-[#FBF8F4] dark:bg-[#181314] border border-[#E5D7CB] dark:border-[#362B2E] space-y-3">
+                    <div>
+                      <label for="delivery-city" class="block text-xs font-bold mb-1">Місто</label>
+                      <select id="delivery-city" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                        <option value="Київ">Київ</option>
+                        <option value="Львів">Львів</option>
+                        <option value="Одеса">Одеса</option>
+                        <option value="Полтава">Полтава</option>
+                        <option value="Ужгород">Ужгород</option>
+                      </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                      <div class="sm:col-span-7">
+                        <label for="delivery-street" class="block text-xs font-bold mb-1">Вулиця та будинок <span class="text-red-500">*</span></label>
+                        <input type="text" id="delivery-street" maxlength="100" placeholder="напр. вул. Хрещатик, 22" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                        <p id="delivery-street-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                      </div>
+                      <div class="sm:col-span-5">
+                        <label for="delivery-apt" class="block text-xs font-bold mb-1">Квартира / поверх</label>
+                        <input type="text" id="delivery-apt" maxlength="30" placeholder="кв. 14, 3 поверх" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                        <p id="delivery-apt-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="delivery-name" class="block text-xs font-bold mb-1">Ім'я та прізвище <span class="text-red-500">*</span></label>
+                        <input type="text" id="delivery-name" maxlength="60" placeholder="Олена Коваленко" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                        <p id="delivery-name-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                      </div>
+                      <div>
+                        <label for="delivery-phone" class="block text-xs font-bold mb-1">Телефон <span class="text-red-500">*</span></label>
+                        <input type="tel" id="delivery-phone" maxlength="20" placeholder="+380 67 123 45 67" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                        <p id="delivery-phone-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="delivery-comment" class="block text-xs font-bold mb-1">Коментар для кур'єра</label>
+                      <input type="text" id="delivery-comment" maxlength="200" placeholder="Домофон або код під'їзду" class="w-full px-3 py-2 rounded-lg border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#181314] text-sm">
+                      <p id="delivery-comment-error" class="hidden text-xs font-semibold text-red-600 mt-1" role="alert"></p>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs cursor-pointer">
+                      <input type="checkbox" id="delivery-contactless" class="w-4 h-4 rounded">
+                      <span>Безконтактна доставка (залишити біля дверей)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dark Burgundy Summary -->
+          <div class="calc-summary-panel relative overflow-hidden lg:col-span-5 bg-gradient-to-b from-[#4A1C28] to-[#2B0E16] text-white p-6 sm:p-8 flex flex-col justify-between">
+            <div class="relative z-10 space-y-5">
+              <div>
+                <span class="text-xs font-bold tracking-widest uppercase text-[#D9A86C]">ПІДСУМОК РОЗРАХУНКУ</span>
+                <h3 class="font-serif font-bold text-2xl mt-1">Вартість дегустації</h3>
+              </div>
+
+              <div class="bg-white/10 rounded-2xl p-5 border border-white/15">
+                <div class="text-xs text-stone-300 mb-1">Загальна вартість:</div>
+                <div class="flex items-baseline gap-2">
+                  <span id="total-price" class="text-4xl sm:text-5xl font-serif font-bold text-[#D9A86C]">2 360</span>
+                  <span class="text-lg">грн</span>
+                </div>
+                <div class="text-xs text-[#D9A86C]/90 mt-2 font-mono"><span id="per-guest-price">590</span> грн / за гостя</div>
+              </div>
+
+              <div id="calc-selected-extras-wrap" class="hidden border-t border-white/15 pt-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#D9A86C] mb-2">Додаткові опції</div>
+                <ul id="calc-selected-extras-list" class="space-y-1.5"></ul>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm border-t border-white/15 pt-4">
+                <div class="flex justify-between"><span class="text-stone-300">Сири:</span><span id="calc-cheese-weight" class="font-bold">600 г (150 г/ос.)</span></div>
+                <div class="flex justify-between"><span class="text-stone-300">Вино:</span><span id="calc-wine-bottles" class="font-bold">2 пляшки (~0.5 пл./ос.)</span></div>
+                <div class="flex justify-between gap-2"><span class="text-stone-300">Дата та час:</span><span id="calc-delivery-datetime" class="font-bold text-[#D9A86C] text-right">—</span></div>
+                <div class="flex justify-between gap-2"><span class="text-stone-300">Отримання:</span><span id="calc-delivery-summary" class="font-bold text-right">Самовивіз (Київ)</span></div>
+              </div>
+            </div>
+
+            <div class="relative z-10 pt-6">
+              <button type="button" id="order-tasting-btn" class="btn-shimmer w-full py-3.5 px-6 rounded-xl bg-[#D9A86C] hover:bg-[#C79357] text-[#36121C] font-bold text-sm sm:text-base shadow-lg cursor-pointer">Замовити дегустаційний сет →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER MODAL -->
+    <div id="tasting-order-modal" class="sr-modal-backdrop fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-hidden="true">
+      <div class="sr-modal-dialog w-full max-w-lg rounded-3xl bg-white dark:bg-[#241D1F] border border-[#D9A86C]/40 shadow-2xl overflow-hidden transform translate-y-4 scale-95 transition-transform duration-300">
+        <div class="bg-gradient-to-r from-[#4A1C28] to-[#2B0E16] text-white p-6 relative">
+          <button type="button" id="order-modal-close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 cursor-pointer" aria-label="Закрити">✕</button>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#D9A86C]">ЗАМОВЛЕННЯ <span id="modal-order-number">SML-0000</span></div>
+          <h3 id="order-modal-title" class="font-serif font-bold text-2xl mt-1">Замовлення сформовано!</h3>
+        </div>
+        <div class="p-6 space-y-3 text-sm">
+          <div class="flex justify-between gap-3 border-b border-dashed border-stone-200 dark:border-stone-700 pb-2"><span class="text-stone-500">Сет:</span><span id="modal-receipt-set" class="font-semibold text-right"></span></div>
+          <div class="flex justify-between gap-3 border-b border-dashed border-stone-200 dark:border-stone-700 pb-2"><span class="text-stone-500">Гості та норми:</span><span id="modal-receipt-guests" class="font-semibold text-right"></span></div>
+          <div class="flex justify-between gap-3 border-b border-dashed border-stone-200 dark:border-stone-700 pb-2"><span class="text-stone-500">Дата та час:</span><span id="modal-receipt-datetime" class="font-semibold text-right"></span></div>
+          <div class="flex justify-between gap-3 border-b border-dashed border-stone-200 dark:border-stone-700 pb-2"><span class="text-stone-500">Отримання:</span><span id="modal-receipt-delivery" class="font-semibold text-right max-w-[65%]"></span></div>
+          <div class="flex justify-between items-center pt-2"><span class="font-bold">До сплати:</span><span id="modal-receipt-total" class="font-serif font-bold text-2xl text-[#4A1C28] dark:text-[#D9A86C]"></span></div>
+          <div class="flex gap-3 pt-3">
+            <button type="button" id="modal-copy-btn" class="flex-1 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 font-bold cursor-pointer">Скопіювати чек</button>
+            <button type="button" id="modal-done-btn" class="flex-1 py-2.5 rounded-xl bg-[#4A1C28] dark:bg-[#D9A86C] text-[#D9A86C] dark:text-[#36121C] font-bold cursor-pointer">Готово</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-[#1B0D11] text-stone-300 py-12 border-t border-[#4A1C28]" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs">
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="30" height="30" class="w-7 h-7">
+          <span class="font-serif font-bold text-xl text-[#D9A86C]">SOMELIA Craft</span>
+        </div>
+        <p class="text-stone-400 leading-relaxed max-w-xs">Авторська платформа українського крафтового сиру та локального вина.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Навігація</div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="index.html" class="hover:text-[#D9A86C]">Головна</a>
+          <a href="catalog.html" class="hover:text-[#D9A86C]">Каталог</a>
+          <a href="planner.html" class="hover:text-[#D9A86C]">Підбір і калькулятор</a>
+          <a href="about.html" class="hover:text-[#D9A86C]">Про нас</a>
+          <a href="contacts.html" class="hover:text-[#D9A86C]">Контакти</a>
+        </div>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Дегустаційний простір</div>
+        <p class="text-stone-400">м. Київ, вул. Спаська, 12 • Щодня 10:00–21:00</p>
+        <p class="text-stone-500 pt-1">© 2026 SOMELIA Craft • Русинчук Юлія (ПП-25)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="sr-cart-drawer" class="sr-drawer-backdrop fixed inset-0 z-[1000] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex justify-end" role="dialog" aria-modal="true" aria-label="Кошик" aria-hidden="true">
+    <div class="sr-drawer-panel w-full max-w-md bg-white dark:bg-[#241D1F] h-full shadow-2xl flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
+          <h2 class="font-serif font-bold text-xl text-[#4A1C28] dark:text-[#D9A86C]">Ваш дегустаційний кошик</h2>
+          <button type="button" id="sr-cart-close" class="w-8 h-8 rounded-full border border-stone-300 dark:border-stone-700 cursor-pointer" aria-label="Закрити">✕</button>
+        </div>
+        <div id="sr-cart-items" class="mt-4 space-y-3 max-h-[62vh] overflow-y-auto"></div>
+        <p id="sr-cart-notice" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold"></p>
+      </div>
+      <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span>Разом:</span>
+          <span id="sr-cart-total" class="font-serif text-xl text-[#4A1C28] dark:text-[#D9A86C]">0 грн</span>
+        </div>
+        <button type="button" id="sr-cart-checkout" class="w-full py-3 rounded-xl bg-[#4A1C28] dark:bg-[#D9A86C] text-white dark:text-[#36121C] font-bold text-sm cursor-pointer disabled:opacity-50">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/layout.js" defer></script>
+  <script src="js/planner.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+</body>
+</html>
