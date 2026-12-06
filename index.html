@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOMELIA Craft — платформа українського крафтового сиру та локального вина. Підбір гастрономічних пар, каталог терруарів та калькулятор дегустацій.">
+  <title>SOMELIA Craft — Мистецтво українського сиру та вина</title>
+  <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-project/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOMELIA Craft — Мистецтво українського сиру та вина">
+  <meta property="og:description" content="Інтерактивний підбір крафтового сиру та вина, каталог терруарів та калькулятор дегустацій із доставкою на дім.">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-project/assets/images/hero_wine_cheese.webp">
+  <meta property="og:url" content="https://rusincuk.github.io/somelia-sr-project/">
+  <meta name="theme-color" content="#4A1C28">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="bg-[#FBF8F4] dark:bg-[#181314] text-[#221A1B] dark:text-stone-100 font-sans antialiased flex flex-col min-h-screen transition-colors duration-200">
+
+  <!-- FLOATING PILL HEADER -->
+  <header class="sticky top-0 z-50 bg-[#FBF8F4]/90 dark:bg-[#181314]/90 backdrop-blur-md border-b border-[#EADFD5] dark:border-[#2E2527]" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="SOMELIA Craft — На головну">
+        <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="38" height="38" class="w-9 h-9 object-contain">
+        <span class="font-serif font-bold text-2xl tracking-wide text-[#4A1C28] dark:text-[#D9A86C]">SOMELIA <span class="font-normal italic text-lg opacity-80">Craft</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#F4EDE5] dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] text-xs lg:text-sm font-medium" aria-label="Головна навігація">
+        <a href="index.html" class="px-4 py-1.5 rounded-full bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] font-semibold" aria-current="page">Головна</a>
+        <a href="catalog.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Каталог</a>
+        <a href="planner.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Підбір і калькулятор</a>
+        <a href="about.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Про нас</a>
+        <a href="contacts.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="w-9 h-9 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-[#4A1C28] dark:text-[#D9A86C] flex items-center justify-center cursor-pointer hover:border-[#9A632C] transition-colors" aria-label="Перемкнути тему"></button>
+        <button type="button" data-cart-open class="relative px-3.5 py-2 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-xs font-semibold text-[#4A1C28] dark:text-stone-100 cursor-pointer hover:border-[#4A1C28] dark:hover:border-[#D9A86C] transition-colors">
+          <span>Кошик</span>
+          <span data-cart-count class="hidden ml-1.5 px-1.5 py-0.5 rounded-full bg-[#4A1C28] dark:bg-[#D9A86C] text-[#D9A86C] dark:text-[#36121C] text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" id="sr-mobile-toggle" class="md:hidden p-2 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] text-stone-800 dark:text-stone-200 cursor-pointer" aria-expanded="false" aria-controls="sr-mobile-menu" aria-label="Меню">☰</button>
+      </div>
+    </div>
+
+    <div id="sr-mobile-menu" class="hidden md:hidden border-t border-[#EADFD5] dark:border-[#2E2527] bg-[#FBF8F4] dark:bg-[#181314] px-4 py-4 space-y-2">
+      <a href="index.html" class="block px-3 py-2 rounded-xl bg-[#F4EDE5] dark:bg-[#241D1F] font-semibold">Головна</a>
+      <a href="catalog.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Каталог</a>
+      <a href="planner.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Підбір і калькулятор</a>
+      <a href="about.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Про нас</a>
+      <a href="contacts.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Контакти</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- SPLIT BENTO HERO (Distinct Light Editorial Layout) -->
+    <section class="relative overflow-hidden py-14 lg:py-20 bg-gradient-to-b from-[#FBF8F4] via-[#F7EFE7] to-[#FBF8F4] dark:from-[#181314] dark:via-[#20181A] dark:to-[#181314]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#4A1C28]/10 dark:bg-[#D9A86C]/15 text-[#4A1C28] dark:text-[#D9A86C] border border-[#4A1C28]/20 dark:border-[#D9A86C]/30">
+            АВТОРСЬКІ СИРОВАРНІ ТА ВИНОРОБНІ УКРАЇНИ
+          </span>
+          <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#221A1B] dark:text-white">
+            Культура смаку: <span id="typed-somelia-sr" class="text-[#4A1C28] dark:text-[#D9A86C] italic">витримані сири й автохтони.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl">
+            Досліджуйте локальні терруари Карпат, Закарпаття, Полтавщини та Одещини. Підберіть ідеальну гастрономічну пару та розрахуйте дегустаційний сет з доставкою додому.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="planner.html" data-track="hero_start_wizard" class="btn-shimmer px-7 py-3.5 rounded-full bg-[#4A1C28] hover:bg-[#36121C] dark:bg-[#D9A86C] dark:hover:bg-[#C79357] text-[#FBF8F4] dark:text-[#36121C] font-bold text-sm sm:text-base shadow-lg transition-colors">Підібрати пару →</a>
+            <a href="catalog.html" data-track="hero_open_catalog" class="px-7 py-3.5 rounded-full border-2 border-[#4A1C28]/25 dark:border-[#D9A86C]/35 hover:border-[#4A1C28] dark:hover:border-[#D9A86C] text-[#4A1C28] dark:text-[#D9A86C] font-semibold text-sm sm:text-base transition-colors">Переглянути каталог</a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5D7CB] dark:border-[#32272A]">
+            <div>
+              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">98%</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400">точність підбору пар</div>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">18+</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400">крафтових ферм</div>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">3 год</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400">доставка в термобоксі</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Asymmetric Bento Collage -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
+          <div class="col-span-7 relative rounded-3xl overflow-hidden shadow-2xl border border-[#E5D7CB] dark:border-[#32272A] min-h-[340px]">
+            <picture>
+              <source srcset="assets/images/hero_wine_cheese.webp" type="image/webp">
+              <img src="assets/images/hero_wine_cheese.jpg" alt="Крафтовий сир і вино SOMELIA" width="900" height="700" fetchpriority="high" decoding="async" class="w-full h-full object-cover">
+            </picture>
+            <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-[#181314]/85 backdrop-blur-md border border-[#D9A86C]/35 text-white">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-[#D9A86C]">ДЕГУСТАЦІЯ ВЕЧОРА</div>
+              <div class="font-serif font-bold text-lg">Брі крафтовий &amp; Шардоне</div>
+            </div>
+          </div>
+          <div class="col-span-5 flex flex-col gap-4">
+            <div class="flex-1 rounded-3xl overflow-hidden shadow-lg border border-[#E5D7CB] dark:border-[#32272A]">
+              <img src="assets/images/cheese_hutsul.png" alt="Гуцульський овечий сир" width="500" height="400" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 rounded-3xl overflow-hidden shadow-lg border border-[#E5D7CB] dark:border-[#32272A]">
+              <img src="assets/images/pairing_1.png" alt="Тельті-Курук Резерв" width="500" height="400" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BURGUNDY TERROIR TICKER -->
+    <div class="bg-[#4A1C28] text-[#D9A86C] py-3 overflow-hidden border-y border-[#D9A86C]/25">
+      <div class="sr-marquee-track text-xs font-bold tracking-[0.22em] uppercase">
+        <span class="mx-6">Карпати • Овечі сири</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Закарпаття • Шардоне Резерв</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Одещина • Одеський Чорний</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Полтавщина • Козині ферми</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Бессарабія • Рислінг Амбер</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Карпати • Овечі сири</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Закарпаття • Шардоне Резерв</span>
+        <span class="opacity-40">◆</span>
+        <span class="mx-6">Одещина • Одеський Чорний</span>
+      </div>
+    </div>
+
+    <!-- VALUE PROPOSITION -->
+    <section class="py-16 bg-[#F4EDE5] dark:bg-[#20191B] border-b border-[#E5D7CB] dark:border-[#32272A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">01 • ТОЧНИЙ ПІДБІР</span>
+          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Match Score 50/30/20</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300">Підбираємо вино до сиру або сир до вина за балансом смаку, текстурою витримки та терруаром.</p>
+        </article>
+        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">02 • КОНФІГУРАТОР ПОДІЇ</span>
+          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Калькулятор + Доставка</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300">Точний розрахунок грамів сиру, пляшок вина, вибір дати й часу та оформлення доставки у термобоксі.</p>
+        </article>
+        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">03 • СЕЗОННА КОЛЕКЦІЯ</span>
+          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Зручний вибір і кошик</h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300">Досліджуйте авторські позиції, фільтруйте за регіонами та миттєво додавайте улюблені сети до кошика.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="py-20 bg-[#FBF8F4] dark:bg-[#181314]" aria-labelledby="sr-hits-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">ХІТИ ВІТРИНИ</span>
+            <h2 id="sr-hits-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#4A1C28] dark:text-white mt-1">Обрані крафтові позиції</h2>
+          </div>
+          <a href="catalog.html" class="text-sm font-bold text-[#4A1C28] dark:text-[#D9A86C] hover:underline">Усі 8 позицій каталогу →</a>
+        </div>
+        <div id="sr-home-featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ASYMMETRIC BENTO GALLERY -->
+    <section class="py-20 bg-[#2A1118] text-white" aria-labelledby="sr-gal-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D9A86C]">ГАЛЕРЕЯ ТЕРРУАРІВ</span>
+            <h2 id="sr-gal-title" class="font-serif font-bold text-3xl sm:text-4xl mt-2">Естетика українських сироварень і льохів</h2>
+          </div>
+          <a href="about.html" class="text-sm font-semibold text-[#D9A86C] hover:underline">Мапа 5 регіонів →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <a href="assets/images/wine_cellar.png" data-fancybox="somelia-sr-gallery" data-caption="Винний льох SOMELIA: витримка у дубових діжках" class="md:col-span-7 group relative overflow-hidden rounded-3xl h-80 md:h-[420px] border border-[#D9A86C]/25">
+            <img src="assets/images/wine_cellar.png" alt="Винний льох" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </a>
+          <div class="md:col-span-5 grid grid-rows-2 gap-5 h-[420px]">
+            <a href="assets/images/grapes_vine.jpg" data-fancybox="somelia-sr-gallery" data-caption="Локальні виноградники Півдня України" class="group relative overflow-hidden rounded-3xl border border-[#D9A86C]/25">
+              <img src="assets/images/grapes_vine.jpg" alt="Виноградники України" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+            <a href="assets/images/card_brie_chardonnay.jpg" data-fancybox="somelia-sr-gallery" data-caption="Дегустаційна подача Брі та Шардоне" class="group relative overflow-hidden rounded-3xl border border-[#D9A86C]/25">
+              <img src="assets/images/card_brie_chardonnay.jpg" alt="Подача сиру та вина" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="py-20 bg-[#F4EDE5] dark:bg-[#20191B]" aria-labelledby="sr-rev-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">ВІДГУКИ ГОСТЕЙ</span>
+          <h2 id="sr-rev-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#4A1C28] dark:text-white mt-2">Враження наших гостей</h2>
+        </div>
+        <div class="swiper reviews-swiper pb-10">
+          <div id="sr-reviews-wrapper" class="swiper-wrapper"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MULTI-COLUMN BURGUNDY FOOTER -->
+  <footer class="bg-[#1B0D11] text-stone-300 py-12 border-t border-[#4A1C28]" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs">
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="30" height="30" class="w-7 h-7">
+          <span class="font-serif font-bold text-xl text-[#D9A86C]">SOMELIA Craft</span>
+        </div>
+        <p class="text-stone-400 leading-relaxed max-w-xs">Авторська платформа українського крафтового сиру та локального вина.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Навігація</div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="index.html" class="hover:text-[#D9A86C]">Головна</a>
+          <a href="catalog.html" class="hover:text-[#D9A86C]">Каталог</a>
+          <a href="planner.html" class="hover:text-[#D9A86C]">Підбір і калькулятор</a>
+          <a href="about.html" class="hover:text-[#D9A86C]">Про нас</a>
+          <a href="contacts.html" class="hover:text-[#D9A86C]">Контакти</a>
+        </div>
+      </div>
+      <div class="space-y-1.5 md:text-right">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Дегустаційний простір</div>
+        <p class="text-stone-400">м. Київ, вул. Спаська, 12 • Щодня 10:00–21:00</p>
+        <p class="text-stone-500 pt-1">© 2026 SOMELIA Craft • Русинчук Юлія (ПП-25)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="sr-cart-drawer" class="sr-drawer-backdrop fixed inset-0 z-[1000] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex justify-end" role="dialog" aria-modal="true" aria-label="Кошик замовлення" aria-hidden="true">
+    <div class="sr-drawer-panel w-full max-w-md bg-white dark:bg-[#241D1F] h-full shadow-2xl flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
+          <h2 class="font-serif font-bold text-xl text-[#4A1C28] dark:text-[#D9A86C]">Ваш дегустаційний кошик</h2>
+          <button type="button" id="sr-cart-close" class="w-8 h-8 rounded-full border border-stone-300 dark:border-stone-700 cursor-pointer" aria-label="Закрити кошик">✕</button>
+        </div>
+        <div id="sr-cart-items" class="mt-4 space-y-3 max-h-[62vh] overflow-y-auto"></div>
+        <p id="sr-cart-notice" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold"></p>
+      </div>
+      <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span>Разом:</span>
+          <span id="sr-cart-total" class="font-serif text-xl text-[#4A1C28] dark:text-[#D9A86C]">0 грн</span>
+        </div>
+        <button type="button" id="sr-cart-checkout" class="w-full py-3 rounded-xl bg-[#4A1C28] dark:bg-[#D9A86C] text-white dark:text-[#36121C] font-bold text-sm cursor-pointer disabled:opacity-50">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Typed !== 'undefined' && document.getElementById('typed-somelia-sr')) {
+        new Typed('#typed-somelia-sr', {
+          strings: ['витримані сири й автохтони.', 'карпатські та одеські терруари.', 'ідеальна пара до вечора.'],
+          typeSpeed: 50,
+          backSpeed: 28,
+          backDelay: 2200,
+          loop: true
+        });
+      }
+      if (typeof Fancybox !== 'undefined') {
+        Fancybox.bind('[data-fancybox="somelia-sr-gallery"]', {});
+      }
+    });
+  </script>
+</body>
+</html>
