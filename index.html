@@ -6,35 +6,27 @@
   <meta name="description" content="SOMELIA Craft — авторська винна платформа українських незалежних виноробень. Підбір вина за настроєм, каталог терруарів та калькулятор винних дегустацій.">
   <title>SOMELIA Craft — Мистецтво українського вина</title>
   <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
-  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-redesign/">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia_rgr/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SOMELIA Craft — Мистецтво українського вина">
   <meta property="og:description" content="Авторська платформа українських автохтонних вин, резервних вінтажів та дегустаційних флайтів.">
-  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-redesign/assets/images/hero_estate_dusk.png">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia_rgr/assets/images/hero_vineyard_sunset_hd.jpg">
   <meta name="theme-color" content="#4A5759">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" as="script" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="preload" as="image" href="assets/images/hero_vineyard_sunset_hd.webp" type="image/webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  </noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Manrope"', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/app.css?v=20261214b">
   <script src="js/theme.js"></script>
 </head>
@@ -80,7 +72,10 @@
   <!-- IRON GREY ATMOSPHERIC HERO -->
   <div id="sr-hero-banner" class="relative overflow-hidden bg-[#394446] text-[#FAF6F2] min-h-[84vh] sm:min-h-[88vh] flex flex-col justify-between">
     <div id="sr-hero-sentinel" class="absolute top-0 left-0 w-full h-10 pointer-events-none" aria-hidden="true"></div>
-    <img src="assets/images/hero_vineyard_sunset_hd.jpg" alt="Золотий захід сонця над зеленими рядами виноградників" width="1344" height="756" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[50%_45%]">
+    <picture class="absolute inset-0 w-full h-full">
+      <source srcset="assets/images/hero_vineyard_sunset_hd.webp" type="image/webp">
+      <img src="assets/images/hero_vineyard_sunset_hd.jpg" alt="Золотий захід сонця над зеленими рядами виноградників" width="1344" height="756" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-[50%_45%]">
+    </picture>
     <div class="absolute inset-0 bg-gradient-to-b from-[#242C2E]/65 via-[#2C3537]/20 to-[#242C2E]/65 pointer-events-none"></div>
 
     <!-- Minimalist Centered Hero: Full-Scale SOMELIA Wordmark + Generous Centered Bottle Arch -->
@@ -322,7 +317,7 @@
 
             <div class="group relative">
               <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:translate-x-1" style="clip-path: url(#sr-bottle-left); -webkit-clip-path: url(#sr-bottle-left);">
-                <img src="assets/images/bottle_cutout_corks.jpg" alt="Винні корки українських вінтажів" class="w-full h-full object-cover object-center">
+                <img src="assets/images/bottle_cutout_corks.jpg" alt="Винні корки українських вінтажів" width="512" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
               </div>
               <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] text-right mt-1">
                 01 • Причорномор'я та Бессарабія
@@ -331,7 +326,7 @@
 
             <div class="group relative">
               <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:-translate-x-1" style="clip-path: url(#sr-bottle-right); -webkit-clip-path: url(#sr-bottle-right);">
-                <img src="assets/images/bottle_cutout_wine_ink.jpg" alt="Винна палітра та фактура" class="w-full h-full object-cover object-center">
+                <img src="assets/images/bottle_cutout_wine_ink.jpg" alt="Винна палітра та фактура" width="830" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
               </div>
               <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] mt-1">
                 02 • Вулканічні схили Закарпаття
@@ -340,7 +335,7 @@
 
             <div class="group relative">
               <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:translate-x-1" style="clip-path: url(#sr-bottle-left); -webkit-clip-path: url(#sr-bottle-left);">
-                <img src="assets/images/bottle_cutout_grapes.jpg" alt="Стиглі грона темного винограду" class="w-full h-full object-cover object-center">
+                <img src="assets/images/bottle_cutout_grapes.jpg" alt="Стиглі грона темного винограду" width="604" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
               </div>
               <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] text-right mt-1">
                 03 • Поділля та Дніпровські кручі
@@ -426,7 +421,7 @@
             <div class="relative flex-1 min-h-[340px] sm:min-h-[390px] overflow-hidden">
               <!-- Left Aroma Photo Accent Slice -->
               <div class="absolute inset-y-0 left-0 w-[11%] overflow-hidden pointer-events-none">
-                <img id="aroma-bg-strip" src="assets/images/aroma_berry.jpg" alt="Макро текстура ягідного аромату" class="w-full h-full object-cover object-left transition-all duration-500">
+                <img id="aroma-bg-strip" src="assets/images/aroma_berry.jpg" alt="Макро текстура ягідного аромату" width="896" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-left transition-all duration-500">
               </div>
 
               <!-- Clean Vertical Editorial Band -->
@@ -434,13 +429,13 @@
 
               <!-- Main Full-Bleed Macro Aroma Photo Background -->
               <div class="absolute inset-y-0 left-[37%] right-0 overflow-hidden pointer-events-none">
-                <img id="aroma-bg-main" src="assets/images/aroma_berry.jpg" alt="Ароматичний профіль букету" class="w-full h-full object-cover object-center transition-all duration-500">
+                <img id="aroma-bg-main" src="assets/images/aroma_berry.jpg" alt="Ароматичний профіль букету" width="896" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#242C2E]/25 via-transparent to-transparent"></div>
               </div>
 
               <!-- Overlapping Studio Wine Bottle (Fully Visible) -->
               <div class="absolute left-[14%] sm:left-[18%] top-[7%] h-[76%] z-20 flex flex-col items-center pointer-events-none">
-                <img id="aroma-bottle-img" src="assets/images/bottle_rose_studio.svg" alt="Піно Нуар Розе 2023" class="h-full w-auto object-contain drop-shadow-[0_18px_28px_rgba(36,44,46,0.28)] transition-all duration-500">
+                <img id="aroma-bottle-img" src="assets/images/bottle_rose_studio.svg" alt="Піно Нуар Розе 2023" width="240" height="560" loading="lazy" decoding="async" class="h-full w-auto object-contain drop-shadow-[0_18px_28px_rgba(36,44,46,0.28)] transition-all duration-500">
                 <span class="mt-1.5 text-[9px] uppercase tracking-[0.24em] text-[#4A5759] dark:text-[#C5BFA8] bg-[#FAF6F2]/80 dark:bg-[#202808]/80 px-1.5">@SOMELIA.CRAFT</span>
               </div>
             </div>
