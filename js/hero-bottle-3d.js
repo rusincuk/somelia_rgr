@@ -178,48 +178,6 @@
     ctx.fillText('В И Р О Б Л Е Н О  В  У К Р А Ї Н І', cx, y + 585);
   }
 
-  function createStudioEnvironment(renderer) {
-    if (typeof THREE.PMREMGenerator !== 'function') return null;
-    try {
-      const envCanvas = document.createElement('canvas');
-      envCanvas.width = 256;
-      envCanvas.height = 128;
-      const ctx = envCanvas.getContext('2d');
-      if (!ctx) return null;
-
-      ctx.fillStyle = '#060605';
-      ctx.fillRect(0, 0, envCanvas.width, envCanvas.height);
-
-      function addSoftboxStrip(cx, cy, w, h, color) {
-        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(w, h));
-        grad.addColorStop(0, color);
-        grad.addColorStop(0.55, color);
-        grad.addColorStop(1, 'rgba(6, 6, 5, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(cx - w, cy - h, w * 2, h * 2);
-      }
-
-      // Warm amber architectural cellar strips + ivory key + rose & sage cellar bounces
-      addSoftboxStrip(42, 52, 22, 54, '#fff4e6');
-      addSoftboxStrip(194, 58, 18, 52, '#ffcc80');
-      addSoftboxStrip(152, 46, 16, 48, '#f7e1d7');
-      addSoftboxStrip(92, 68, 18, 46, '#b0c4b1');
-      addSoftboxStrip(128, 14, 48, 14, '#ffe0b2');
-
-      const rawEnvTex = new THREE.CanvasTexture(envCanvas);
-      rawEnvTex.mapping = THREE.EquirectangularReflectionMapping;
-      rawEnvTex.encoding = THREE.sRGBEncoding;
-
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const envRT = pmrem.fromEquirectangular(rawEnvTex);
-      rawEnvTex.dispose();
-      pmrem.dispose();
-      return envRT.texture;
-    } catch (err) {
-      return null;
-    }
-  }
-
   function buildWineBottleGroup(renderer) {
     const group = new THREE.Group();
 
@@ -244,17 +202,13 @@
       new THREE.Vector2(0.112, 1.60)
     ];
 
-    const bottleGeo = new THREE.LatheGeometry(profilePoints, 48);
+    const bottleGeo = new THREE.LatheGeometry(profilePoints, 32);
     bottleGeo.computeVertexNormals();
 
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x080706,
-      roughness: 0.06,
-      metalness: 0.12,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
-      reflectivity: 0.92,
-      envMapIntensity: 1.05
+    const glassMat = new THREE.MeshPhongMaterial({
+      color: 0x0a0908,
+      specular: 0xffe3bd,
+      shininess: 140
     });
 
     const glassMesh = new THREE.Mesh(bottleGeo, glassMat);
@@ -269,20 +223,20 @@
       new THREE.Vector2(0.156, 1.608),
       new THREE.Vector2(0.00, 1.608)
     ];
-    const foilGeo = new THREE.LatheGeometry(foilPoints, 36);
-    const foilMat = new THREE.MeshStandardMaterial({
-      color: 0x141516,
-      roughness: 0.38,
-      metalness: 0.44
+    const foilGeo = new THREE.LatheGeometry(foilPoints, 28);
+    const foilMat = new THREE.MeshPhongMaterial({
+      color: 0x181a1b,
+      specular: 0x55585a,
+      shininess: 40
     });
     group.add(new THREE.Mesh(foilGeo, foilMat));
 
     // Metallic dusty-rose foil collar band
-    const roseRingGeo = new THREE.CylinderGeometry(0.163, 0.163, 0.045, 36);
-    const roseRingMat = new THREE.MeshStandardMaterial({
+    const roseRingGeo = new THREE.CylinderGeometry(0.163, 0.163, 0.045, 28);
+    const roseRingMat = new THREE.MeshPhongMaterial({
       color: 0xedafb8,
-      roughness: 0.28,
-      metalness: 0.58
+      specular: 0xfff0f2,
+      shininess: 75
     });
     const roseRing = new THREE.Mesh(roseRingGeo, roseRingMat);
     roseRing.position.y = 1.075;
@@ -294,13 +248,10 @@
       : 4;
     const labelBundle = createBottleLabelTexture(maxAniso);
     if (labelBundle && labelBundle.texture) {
-      const labelGeo = new THREE.CylinderGeometry(0.450, 0.450, 1.18, 48, 1, true);
-      const labelMat = new THREE.MeshStandardMaterial({
+      const labelGeo = new THREE.CylinderGeometry(0.450, 0.450, 1.18, 32, 1, true);
+      const labelMat = new THREE.MeshLambertMaterial({
         map: labelBundle.texture,
-        transparent: true,
-        roughness: 0.86,
-        metalness: 0.02,
-        envMapIntensity: 0.35
+        transparent: true
       });
       const labelMesh = new THREE.Mesh(labelGeo, labelMat);
       labelMesh.position.y = -0.64;
@@ -341,39 +292,33 @@
 
     const width = container.clientWidth || 256;
     const height = container.clientHeight || 320;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
     if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
-    if (THREE.ACESFilmicToneMapping !== undefined) {
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
-    }
 
     const scene = new THREE.Scene();
-    const envTex = createStudioEnvironment(renderer);
-    if (envTex) scene.environment = envTex;
 
     const camera = new THREE.PerspectiveCamera(31, width / height, 0.1, 40);
     camera.position.set(0, 0.06, 6.55);
     camera.lookAt(0, -0.02, 0);
 
-    // Warm cellar rim lights + balanced key lighting
-    const ambient = new THREE.AmbientLight(0xfaf6f2, 0.42);
+    // Balanced cellar rim lights + warm key lighting (no heavy PMREM shader compilation)
+    const ambient = new THREE.AmbientLight(0xfaf6f2, 0.72);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.45);
     keyLight.position.set(-4.2, 3.6, 5.2);
     scene.add(keyLight);
 
-    const warmRimLight = new THREE.DirectionalLight(0xffcf87, 1.55);
+    const warmRimLight = new THREE.DirectionalLight(0xffcf87, 1.65);
     warmRimLight.position.set(4.5, 1.8, -2.5);
     scene.add(warmRimLight);
 
-    const roseBounce = new THREE.PointLight(0xedafb8, 0.75, 14);
+    const roseBounce = new THREE.PointLight(0xedafb8, 0.85, 14);
     roseBounce.position.set(3.2, -1.6, 3.4);
     scene.add(roseBounce);
 
-    const sageFill = new THREE.PointLight(0xb0c4b1, 0.55, 14);
+    const sageFill = new THREE.PointLight(0xb0c4b1, 0.65, 14);
     sageFill.position.set(-3.4, -1.4, -2.2);
     scene.add(sageFill);
 
@@ -426,6 +371,7 @@
     let dragVelocity = 0;
     let baseTime = 0;
     let prevTs = null;
+    let lastDrawTs = 0;
     let rafId = 0;
     let isInView = true;
     let revealed = false;
@@ -494,6 +440,13 @@
     function animate(now) {
       rafId = 0;
       if (!shouldAnimate()) return;
+
+      const minFrameGap = window.innerWidth <= 768 && !isDragging ? 33 : 0;
+      if (minFrameGap && lastDrawTs && (now - lastDrawTs) < minFrameGap) {
+        scheduleNextFrame();
+        return;
+      }
+      lastDrawTs = now;
 
       const dt = prevTs === null ? 0 : Math.min((now - prevTs) / 1000, 0.05);
       prevTs = now;

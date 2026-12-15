@@ -201,6 +201,8 @@
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.title;
+      img.width = isBottleSvg(item.image) ? 240 : 800;
+      img.height = isBottleSvg(item.image) ? 560 : 600;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.className = isBottleSvg(item.image)
@@ -240,6 +242,8 @@
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.title;
+      img.width = isBottleSvg(item.image) ? 240 : 800;
+      img.height = isBottleSvg(item.image) ? 560 : 600;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.className = isBottleSvg(item.image)
