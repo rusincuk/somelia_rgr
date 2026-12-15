@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Винний льох із дубовими бочками SOMELIA">
+  <defs>
+    <linearGradient id="cellarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#394446"/>
+      <stop offset="55%" stop-color="#4A5759"/>
+      <stop offset="100%" stop-color="#2C3537"/>
+    </linearGradient>
+    <linearGradient id="archGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7E1D7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EDAFB8" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="barrelBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#647476"/>
+      <stop offset="50%" stop-color="#4A5759"/>
+      <stop offset="100%" stop-color="#2D3739"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#cellarBg)"/>
+  <!-- Architectural cellar vaults -->
+  <path d="M90 540 V250 C90 120, 210 60, 400 60 C590 60, 710 120, 710 250 V540 Z" fill="url(#archGlow)" stroke="#B0C4B1" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M160 540 V265 C160 165, 255 115, 400 115 C545 115, 640 165, 640 265 V540" fill="none" stroke="#EDAFB8" stroke-opacity="0.32" stroke-width="1.2"/>
+  <!-- Wine barrel rack beam -->
+  <line x1="115" y1="435" x2="685" y2="435" stroke="#DEDBD2" stroke-opacity="0.45" stroke-width="3"/>
+  <line x1="115" y1="446" x2="685" y2="446" stroke="#B0C4B1" stroke-opacity="0.3" stroke-width="1.5"/>
+
+  <!-- Left Barrel -->
+  <g transform="translate(155, 295)">
+    <rect x="0" y="0" width="136" height="136" rx="68" fill="url(#barrelBody)" stroke="#B0C4B1" stroke-width="2"/>
+    <circle cx="68" cy="68" r="54" fill="none" stroke="#DEDBD2" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="68" cy="68" r="44" fill="#323C3E" stroke="#EDAFB8" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="25" y1="54" x2="111" y2="54" stroke="#DEDBD2" stroke-opacity="0.25" stroke-width="1"/>
+    <line x1="25" y1="82" x2="111" y2="82" stroke="#DEDBD2" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="68" cy="68" r="6" fill="#EDAFB8" opacity="0.85"/>
+  </g>
+
+  <!-- Center Hero Barrel -->
+  <g transform="translate(320, 260)">
+    <rect x="0" y="0" width="160" height="170" rx="80" fill="url(#barrelBody)" stroke="#F7E1D7" stroke-opacity="0.72" stroke-width="2.2"/>
+    <circle cx="80" cy="85" r="64" fill="none" stroke="#EDAFB8" stroke-opacity="0.7" stroke-width="1.6"/>
+    <circle cx="80" cy="85" r="52" fill="#2B3436" stroke="#B0C4B1" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="28" y1="68" x2="132" y2="68" stroke="#F7E1D7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="28" y1="102" x2="132" y2="102" stroke="#F7E1D7" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="80" y="81" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#F7E1D7">SOMELIA</text>
+    <text x="80" y="99" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="2" fill="#EDAFB8">RESERVE</text>
+  </g>
+
+  <!-- Right Barrel -->
+  <g transform="translate(509, 295)">
+    <rect x="0" y="0" width="136" height="136" rx="68" fill="url(#barrelBody)" stroke="#B0C4B1" stroke-width="2"/>
+    <circle cx="68" cy="68" r="54" fill="none" stroke="#DEDBD2" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="68" cy="68" r="44" fill="#323C3E" stroke="#EDAFB8" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="25" y1="54" x2="111" y2="54" stroke="#DEDBD2" stroke-opacity="0.25" stroke-width="1"/>
+    <line x1="25" y1="82" x2="111" y2="82" stroke="#DEDBD2" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="68" cy="68" r="6" fill="#EDAFB8" opacity="0.85"/>
+  </g>
+
+  <!-- Foreground Tasting Glasses Silhouette -->
+  <g transform="translate(362, 148)" stroke="#F7E1D7" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M12 0 H40 L37 22 C35 32, 26 38, 26 38 C26 38, 17 32, 15 22 Z" fill="#EDAFB8" fill-opacity="0.24"/>
+    <line x1="26" y1="38" x2="26" y2="62"/>
+    <line x1="15" y1="62" x2="37" y2="62"/>
+  </g>
+  <g transform="translate(402, 156)" stroke="#B0C4B1" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M10 0 H36 L33 20 C31 29, 23 34, 23 34 C23 34, 15 29, 13 20 Z" fill="#F7E1D7" fill-opacity="0.18"/>
+    <line x1="23" y1="34" x2="23" y2="54"/>
+    <line x1="13" y1="54" x2="33" y2="54"/>
+  </g>
+
+  <!-- Caption bar -->
+  <text x="400" y="492" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="4" fill="#DEDBD2" opacity="0.85">ВИТРИМКА У ФРАНЦУЗЬКОМУ ДУБІ • ПОГРІБ SOMELIA</text>
+</svg>

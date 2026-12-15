@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 540" role="img" aria-label="Шардоне Брют Натюр">
+  <defs>
+    <linearGradient id="glassSpark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3D4C48"/>
+      <stop offset="22%" stop-color="#6E827B"/>
+      <stop offset="48%" stop-color="#4A5759"/>
+      <stop offset="82%" stop-color="#2E393B"/>
+      <stop offset="93%" stop-color="#90A49C"/>
+      <stop offset="100%" stop-color="#273031"/>
+    </linearGradient>
+    <linearGradient id="foilChamp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8C2B6"/>
+      <stop offset="35%" stop-color="#F7E1D7"/>
+      <stop offset="72%" stop-color="#DEDBD2"/>
+      <stop offset="100%" stop-color="#A8A399"/>
+    </linearGradient>
+    <linearGradient id="lblSpark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DEDBD2"/>
+      <stop offset="35%" stop-color="#FAF6F2"/>
+      <stop offset="76%" stop-color="#F7E1D7"/>
+      <stop offset="100%" stop-color="#D4CDC5"/>
+    </linearGradient>
+    <radialGradient id="shSpark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2C3537" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2C3537" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="110" cy="516" rx="68" ry="10" fill="url(#shSpark)"/>
+  <path d="M90 18 L130 18 L131 36 L128 44 L132 130 C134 156, 172 180, 172 222 L172 494 C172 507, 156 512, 110 512 C64 512, 48 507, 48 494 L48 222 C48 180, 86 156, 88 130 L92 44 L89 36 Z" fill="url(#glassSpark)"/>
+  <path d="M90 18 L130 18 L131 36 L128 44 L131 124 L89 124 L92 44 L89 36 Z" fill="url(#foilChamp)"/>
+  <rect x="88" y="118" width="44" height="7" fill="#EDAFB8" opacity="0.82"/>
+  <path d="M60 224 C62 188, 92 168, 95 136 L101 136 C99 168, 69 188, 69 224 L69 496 L60 494 Z" fill="#FFFFFF" opacity="0.24"/>
+  <path d="M159 226 L159 494 L154 495 L154 226 C154 196, 138 176, 128 150 L132 148 C144 174, 159 194, 159 226 Z" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="56" y="260" width="108" height="164" rx="1.5" fill="url(#lblSpark)"/>
+  <rect x="61" y="266" width="98" height="152" fill="none" stroke="#B0C4B1" stroke-width="1"/>
+  <text x="110" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2.4" fill="#4A5759">SOMELIA</text>
+  <line x1="82" y1="298" x2="138" y2="298" stroke="#EDAFB8" stroke-width="0.9"/>
+  <text x="110" y="326" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="1.2" fill="#2C3537">ШАРДОНЕ</text>
+  <text x="110" y="342" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.1" fill="#2C3537">БРЮТ НАТЮР</text>
+  <text x="110" y="368" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#5C686A">Ігристе екстра брют</text>
+  <text x="110" y="402" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2.2" fill="#4A5759">2022</text>
+</svg>

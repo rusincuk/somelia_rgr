@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 540" role="img" aria-label="Тельті-Курук Резерв">
+  <defs>
+    <linearGradient id="glassWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#53685A"/>
+      <stop offset="22%" stop-color="#8FA893"/>
+      <stop offset="50%" stop-color="#708976"/>
+      <stop offset="82%" stop-color="#3E5144"/>
+      <stop offset="93%" stop-color="#B0C4B1"/>
+      <stop offset="100%" stop-color="#3A4B40"/>
+    </linearGradient>
+    <linearGradient id="wineAsh" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FA893"/>
+      <stop offset="40%" stop-color="#CBD9C8"/>
+      <stop offset="80%" stop-color="#9CB49F"/>
+      <stop offset="100%" stop-color="#6B8370"/>
+    </linearGradient>
+    <linearGradient id="capAsh" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A5759"/>
+      <stop offset="32%" stop-color="#B0C4B1"/>
+      <stop offset="68%" stop-color="#768B7D"/>
+      <stop offset="100%" stop-color="#374244"/>
+    </linearGradient>
+    <linearGradient id="lblWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DEDBD2"/>
+      <stop offset="35%" stop-color="#FAF6F2"/>
+      <stop offset="76%" stop-color="#F7E1D7"/>
+      <stop offset="100%" stop-color="#D4CDC5"/>
+    </linearGradient>
+    <radialGradient id="shWhite" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2C3537" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2C3537" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="110" cy="516" rx="64" ry="10" fill="url(#shWhite)"/>
+  <path d="M89 20 L131 20 L132 35 L129 41 L129 124 C129 156, 168 176, 168 220 L168 494 C168 507, 154 512, 110 512 C66 512, 52 507, 52 494 L52 220 C52 176, 91 156, 91 124 L91 41 L88 35 Z" fill="url(#glassWhite)"/>
+  <path d="M56 226 C56 188, 92 170, 94 142 L126 142 C128 170, 164 188, 164 226 L164 492 C164 502, 150 506, 110 506 C70 506, 56 502, 56 492 Z" fill="url(#wineAsh)" opacity="0.48"/>
+  <path d="M89 20 L131 20 L132 35 L129 41 L129 98 L91 98 L91 41 L88 35 Z" fill="url(#capAsh)"/>
+  <rect x="88" y="31" width="44" height="5" fill="#F7E1D7" opacity="0.72"/>
+  <path d="M64 220 C65 186, 94 168, 96 132 L102 132 C100 168, 72 186, 72 220 L72 496 L64 494 Z" fill="#FFFFFF" opacity="0.28"/>
+  <path d="M155 224 L155 494 L151 495 L151 224 C151 194, 136 176, 126 154 L130 152 C141 174, 155 192, 155 224 Z" fill="#FFFFFF" opacity="0.18"/>
+  <rect x="58" y="258" width="104" height="166" rx="1.5" fill="url(#lblWhite)"/>
+  <rect x="63" y="264" width="94" height="154" fill="none" stroke="#B0C4B1" stroke-width="1"/>
+  <text x="110" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2.4" fill="#4A5759">SOMELIA</text>
+  <line x1="82" y1="298" x2="138" y2="298" stroke="#EDAFB8" stroke-width="0.9"/>
+  <text x="110" y="326" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="1.1" fill="#2C3537">ТЕЛЬТІ-</text>
+  <text x="110" y="342" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="1.1" fill="#2C3537">КУРУК</text>
+  <text x="110" y="368" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#5C686A">Біле сухе</text>
+  <text x="110" y="402" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2.2" fill="#4A5759">2022</text>
+</svg>
