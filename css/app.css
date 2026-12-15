@@ -64,6 +64,7 @@ body {
   font-weight: 400;
   letter-spacing: 0.22em;
   line-height: 0.92;
+  text-shadow: 0 6px 24px rgba(24, 30, 32, 0.45);
 }
 
 .about-masthead-word {
@@ -124,7 +125,6 @@ html.dark .nocturne-arch::before {
 
 .hero-bottle-blend {
   mix-blend-mode: normal;
-  filter: drop-shadow(0 18px 28px rgba(24, 30, 31, 0.45));
 }
 
 #sr-hero-bottle-3d canvas {
@@ -1137,7 +1137,7 @@ html.dark .about-chapter-link:hover {
 }
 
 .about-ornament-rail {
-  background-image: url("../assets/images/about_ornament_bw.png");
+  background-image: url("../assets/images/about_ornament_bw.webp");
   background-repeat: repeat-y;
   background-size: 100% auto;
   background-position: top center;

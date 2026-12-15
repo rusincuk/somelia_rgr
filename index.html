@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" as="image" imagesrcset="assets/images/hero_vineyard_sunset_mobile.webp 640w, assets/images/hero_vineyard_sunset_hd.webp 1344w" imagesizes="100vw" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/images/hero_vineyard_sunset_mobile.webp 480w, assets/images/hero_vineyard_sunset_hd.webp 1344w" imagesizes="100vw" type="image/webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   </noscript>
 
   <link rel="stylesheet" href="css/tailwind.min.css">
-  <link rel="stylesheet" href="css/app.css?v=20261216a">
+  <link rel="stylesheet" href="css/app.css?v=20261216b">
   <script src="js/theme.js"></script>
 </head>
 <body class="bg-[#FAF6F2] dark:bg-[#202808] text-[#2C3537] dark:text-[#F3E7D3] font-sans antialiased flex flex-col min-h-screen">
@@ -33,7 +33,7 @@
     <div class="w-full px-5 sm:px-10 lg:px-14 h-[62px] sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
       <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group" aria-label="SOMELIA Craft — На головну">
         <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF6F2]/95 border border-[#EDAFB8] p-0.5 flex items-center justify-center shrink-0">
-          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="32" height="32" class="w-full h-full object-contain">
+          <img src="assets/images/somelia_sheep_icon.webp" alt="SOMELIA" width="32" height="32" class="w-full h-full object-contain">
         </span>
         <span class="sr-header-brand font-serif text-lg sm:text-2xl tracking-[0.12em] sm:tracking-[0.14em] uppercase">SOMELIA <span class="sr-header-accent hidden sm:inline normal-case italic text-sm sm:text-base tracking-normal">Craft</span></span>
       </a>
@@ -78,7 +78,7 @@
     <!-- Minimalist Centered Hero: Full-Scale SOMELIA Wordmark + Generous Centered Bottle Arch -->
     <section class="relative z-20 flex-1 flex flex-col justify-center pt-[88px] sm:pt-[102px] pb-2" aria-label="Вітальний екран">
       <div class="max-w-6xl mx-auto px-4 text-center">
-        <h1 class="hero-wordmark uppercase text-[#FAF6F2]/95 drop-shadow-[0_6px_24px_rgba(24,30,32,0.45)]">
+        <h1 class="hero-wordmark uppercase text-[#FAF6F2]/95">
           SOMELIA
         </h1>
       </div>
@@ -183,7 +183,7 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center relative">
             <div class="md:col-span-6">
               <a href="assets/images/about_vintage_press.jpg" data-fancybox="somelia-sr-gallery" data-caption="Традиційний дерев'яний прес і майстри виноробні" class="about-brush-frame group block">
-                <img src="assets/images/about_vintage_press.jpg" alt="Архівна світлина традиційного виноробного преса" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover object-top group-hover:scale-[1.03] transition-transform duration-700">
+                <img src="assets/images/about_vintage_press.webp" alt="Архівна світлина традиційного виноробного преса" width="560" height="889" loading="lazy" decoding="async" class="w-full aspect-[5/4] object-cover object-top group-hover:scale-[1.03] transition-transform duration-700">
               </a>
             </div>
             <div class="md:col-span-6 md:pl-10 relative">
@@ -224,7 +224,7 @@
             </div>
             <div class="md:col-span-6 order-1 md:order-2">
               <a href="assets/images/about_vintage_harvest.jpg" data-fancybox="somelia-sr-gallery" data-caption="Традиційний ручний збір винограду у дерев'яні діжки" class="about-brush-frame--alt group block">
-                <img src="assets/images/about_vintage_harvest.jpg" alt="Вінтажний ручний збір винограду у кошиках та діжках" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                <img src="assets/images/about_vintage_harvest.webp" alt="Вінтажний ручний збір винограду у кошиках та діжках" width="468" height="704" loading="lazy" decoding="async" class="w-full aspect-[5/4] object-cover group-hover:scale-[1.03] transition-transform duration-700">
               </a>
             </div>
           </div>
@@ -233,7 +233,7 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center relative">
             <div class="md:col-span-6">
               <a href="assets/images/about_cellar_tasting.jpg" data-fancybox="somelia-sr-gallery" data-caption="Дегустація вина у витриманому винному погребі біля дубових бариків" class="about-brush-frame group block">
-                <img src="assets/images/about_cellar_tasting.jpg" alt="Винороб із келихом вина біля дубових бочок у льоху" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700">
+                <img src="assets/images/about_cellar_tasting.webp" alt="Винороб із келихом вина біля дубових бочок у льоху" width="560" height="841" loading="lazy" decoding="async" class="w-full aspect-[5/4] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700">
               </a>
             </div>
             <div class="md:col-span-6 md:pl-10 relative">
@@ -264,7 +264,7 @@
           <div class="lg:col-span-5 text-center lg:text-left space-y-6">
             <div class="inline-flex items-center gap-4">
               <span class="w-16 h-16 rounded-full bg-[#F7E1D7] border border-[#EDAFB8] p-2 flex items-center justify-center shrink-0">
-                <img src="assets/images/somelia_sheep_icon.png" alt="Герб SOMELIA" width="56" height="56" class="w-full h-full object-contain">
+                <img src="assets/images/somelia_sheep_icon.webp" alt="Герб SOMELIA" width="56" height="56" class="w-full h-full object-contain">
               </span>
               <span class="text-[10px] uppercase tracking-[0.26em] text-[#4A5759] dark:text-[#C4866D]">АВТОРСЬКИЙ ЗНАК ТЕРРУАРУ</span>
             </div>
@@ -552,7 +552,7 @@
       <div class="md:col-span-5 space-y-3">
         <div class="flex items-center gap-3">
           <span class="w-8 h-8 rounded-full bg-[#FAF6F2]/95 p-1 flex items-center justify-center shrink-0">
-            <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="28" height="28" class="w-full h-full object-contain">
+            <img src="assets/images/somelia_sheep_icon.webp" alt="SOMELIA" width="28" height="28" class="w-full h-full object-contain">
           </span>
           <div class="font-serif text-2xl tracking-[0.16em] uppercase text-[#F7E1D7]">SOMELIA <span class="italic normal-case text-lg text-[#EDAFB8]">Craft</span></div>
         </div>
