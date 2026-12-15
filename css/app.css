@@ -99,9 +99,7 @@ html.dark .folio-frame::before {
 /* Sculpted Wine-Cellar Iron Grey Arch */
 .nocturne-arch {
   position: relative;
-  background: linear-gradient(180deg, rgba(74, 87, 89, 0.92) 0%, rgba(57, 68, 70, 0.96) 100%);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(74, 87, 89, 0.94) 0%, rgba(57, 68, 70, 0.97) 100%);
   border-radius: 225px 225px 2px 2px;
   box-shadow: 0 28px 65px rgba(24, 30, 31, 0.42);
 }
@@ -1359,6 +1357,12 @@ html.dark #terroir-map .leaflet-control-attribution a {
   opacity: 1;
   margin-top: 10px;
   margin-bottom: 14px;
+}
+
+/* Defer layout & paint work for below-the-fold sections on landing page */
+.sr-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 @media (prefers-reduced-motion: reduce) {
