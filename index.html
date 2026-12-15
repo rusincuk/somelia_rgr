@@ -629,12 +629,16 @@
         if (threeRequested) return;
         threeRequested = true;
         loadScript('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', { crossOrigin: 'anonymous' }, function () {
-          loadScript('js/hero-bottle-3d.js?v=20261214a');
+          loadScript('js/hero-bottle-3d.js?v=20261216a');
         });
       }
 
       window.addEventListener('load', function () {
-        window.setTimeout(bootThreeBottle, 450);
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(function () { bootThreeBottle(); }, { timeout: 600 });
+        } else {
+          window.setTimeout(bootThreeBottle, 600);
+        }
       }, { once: true });
 
       ['pointerdown', 'touchstart', 'mousemove'].forEach(function (ev) {
