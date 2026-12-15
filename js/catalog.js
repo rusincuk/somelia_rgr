@@ -201,7 +201,7 @@
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.title;
-      img.loading = 'eager';
+      img.loading = 'lazy';
       img.decoding = 'async';
       img.className = isBottleSvg(item.image)
         ? 'h-full w-auto max-h-[88%] object-contain p-3'
@@ -445,20 +445,24 @@
         reviewsWrapper.appendChild(slide);
       });
 
-      if (typeof window.Swiper !== 'undefined') {
-        new window.Swiper('.reviews-swiper', {
-          loop: true,
-          speed: 650,
-          spaceBetween: 20,
-          autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
-          pagination: { el: '.swiper-pagination', clickable: true },
-          breakpoints: {
-            320: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 }
-          }
-        });
-      }
+      window.__initSomeliaReviewsSwiper = function () {
+        if (typeof window.Swiper !== 'undefined' && !window.__someliaSwiperMounted) {
+          window.__someliaSwiperMounted = true;
+          new window.Swiper('.reviews-swiper', {
+            loop: true,
+            speed: 650,
+            spaceBetween: 20,
+            autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: {
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 }
+            }
+          });
+        }
+      };
+      window.__initSomeliaReviewsSwiper();
     }
 
     function renderCatalogGrid() {
