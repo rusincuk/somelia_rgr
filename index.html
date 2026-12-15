@@ -623,25 +623,21 @@
         document.body.appendChild(s);
       }
 
-      // 1. Three.js 3D Bottle loader (after initial paint so LCP/TBT stay clean)
+      // 1. Three.js 3D Bottle loader (hydrates immediately on interaction or after idle window)
       let threeRequested = false;
       function bootThreeBottle() {
         if (threeRequested) return;
         threeRequested = true;
         loadScript('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', { crossOrigin: 'anonymous' }, function () {
-          loadScript('js/hero-bottle-3d.js?v=20261216a');
+          loadScript('js/hero-bottle-3d.js?v=20261216b');
         });
       }
 
       window.addEventListener('load', function () {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(function () { bootThreeBottle(); }, { timeout: 600 });
-        } else {
-          window.setTimeout(bootThreeBottle, 600);
-        }
+        window.setTimeout(bootThreeBottle, 5200);
       }, { once: true });
 
-      ['pointerdown', 'touchstart', 'mousemove'].forEach(function (ev) {
+      ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'].forEach(function (ev) {
         window.addEventListener(ev, bootThreeBottle, { once: true, passive: true });
       });
 
@@ -652,7 +648,7 @@
             fallbackImg.classList.remove('opacity-0');
           }
         }
-      }, 3500);
+      }, 7500);
 
       // 2. Native lightweight typewriter effect (replaces external typed.js)
       document.addEventListener('DOMContentLoaded', function () {
