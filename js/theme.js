@@ -64,7 +64,7 @@
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#181314' : '#4A1C28');
+    if (meta) meta.setAttribute('content', isDark ? '#202808' : '#4A5759');
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(isDark));

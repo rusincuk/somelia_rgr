@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SOMELIA Craft — платформа українського крафтового сиру та локального вина. Підбір гастрономічних пар, каталог терруарів та калькулятор дегустацій.">
-  <title>SOMELIA Craft — Мистецтво українського сиру та вина</title>
+  <meta name="description" content="SOMELIA Craft — авторська винна платформа українських незалежних виноробень. Підбір вина за настроєм, каталог терруарів та калькулятор винних дегустацій.">
+  <title>SOMELIA Craft — Мистецтво українського вина</title>
   <link rel="icon" type="image/png" href="assets/images/somelia_sheep_icon.png">
-  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-project/">
+  <link rel="canonical" href="https://rusincuk.github.io/somelia-sr-redesign/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SOMELIA Craft — Мистецтво українського сиру та вина">
-  <meta property="og:description" content="Інтерактивний підбір крафтового сиру та вина, каталог терруарів та калькулятор дегустацій із доставкою на дім.">
-  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-project/assets/images/hero_wine_cheese.webp">
-  <meta property="og:url" content="https://rusincuk.github.io/somelia-sr-project/">
-  <meta name="theme-color" content="#4A1C28">
+  <meta property="og:title" content="SOMELIA Craft — Мистецтво українського вина">
+  <meta property="og:description" content="Авторська платформа українських автохтонних вин, резервних вінтажів та дегустаційних флайтів.">
+  <meta property="og:image" content="https://rusincuk.github.io/somelia-sr-redesign/assets/images/hero_estate_dusk.png">
+  <meta name="theme-color" content="#4A5759">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" as="script" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
 
@@ -28,278 +29,616 @@
         extend: {
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            sans: ['"Manrope"', 'system-ui', 'sans-serif']
           }
         }
       }
     };
   </script>
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=20261214b">
   <script src="js/theme.js"></script>
 </head>
-<body class="bg-[#FBF8F4] dark:bg-[#181314] text-[#221A1B] dark:text-stone-100 font-sans antialiased flex flex-col min-h-screen transition-colors duration-200">
+<body class="bg-[#FAF6F2] dark:bg-[#202808] text-[#2C3537] dark:text-[#F3E7D3] font-sans antialiased flex flex-col min-h-screen">
 
-  <!-- FLOATING PILL HEADER -->
-  <header class="sticky top-0 z-50 bg-[#FBF8F4]/90 dark:bg-[#181314]/90 backdrop-blur-md border-b border-[#EADFD5] dark:border-[#2E2527]" role="banner">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="SOMELIA Craft — На головну">
-        <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="38" height="38" class="w-9 h-9 object-contain">
-        <span class="font-serif font-bold text-2xl tracking-wide text-[#4A1C28] dark:text-[#D9A86C]">SOMELIA <span class="font-normal italic text-lg opacity-80">Craft</span></span>
+  <!-- Floating Transparent Hero Header -> Frosted Glass on Scroll -->
+  <header id="sr-site-header" data-transparent-header class="sr-header-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300" role="banner">
+    <div class="w-full px-5 sm:px-10 lg:px-14 h-[62px] sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group" aria-label="SOMELIA Craft — На головну">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF6F2]/95 border border-[#EDAFB8] p-0.5 flex items-center justify-center shrink-0">
+          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="32" height="32" class="w-full h-full object-contain">
+        </span>
+        <span class="sr-header-brand font-serif text-lg sm:text-2xl tracking-[0.12em] sm:tracking-[0.14em] uppercase">SOMELIA <span class="sr-header-accent hidden sm:inline normal-case italic text-sm sm:text-base tracking-normal">Craft</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#F4EDE5] dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] text-xs lg:text-sm font-medium" aria-label="Головна навігація">
-        <a href="index.html" class="px-4 py-1.5 rounded-full bg-[#4A1C28] text-[#D9A86C] dark:bg-[#D9A86C] dark:text-[#36121C] font-semibold" aria-current="page">Головна</a>
-        <a href="catalog.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Каталог</a>
-        <a href="planner.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Підбір і калькулятор</a>
-        <a href="about.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Про нас</a>
-        <a href="contacts.html" class="px-4 py-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:text-[#4A1C28] dark:hover:text-[#D9A86C] transition-colors">Контакти</a>
+      <nav class="sr-header-nav hidden md:flex items-center gap-7 lg:gap-9 text-xs sm:text-[13px] tracking-[0.16em] font-medium uppercase" aria-label="Головна навігація">
+        <a href="index.html" class="nav-editorial-link sr-header-accent" aria-current="page">Головна</a>
+        <a href="catalog.html" class="nav-editorial-link">Каталог</a>
+        <a href="planner.html" class="nav-editorial-link">Підбір</a>
+        <a href="about.html" class="nav-editorial-link">Про нас</a>
+        <a href="contacts.html" class="nav-editorial-link">Контакти</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" data-theme-toggle class="w-9 h-9 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-[#4A1C28] dark:text-[#D9A86C] flex items-center justify-center cursor-pointer hover:border-[#9A632C] transition-colors" aria-label="Перемкнути тему"></button>
-        <button type="button" data-cart-open class="relative px-3.5 py-2 rounded-full border border-[#DFD2C6] dark:border-[#3A2E31] bg-white dark:bg-[#241D1F] text-xs font-semibold text-[#4A1C28] dark:text-stone-100 cursor-pointer hover:border-[#4A1C28] dark:hover:border-[#D9A86C] transition-colors">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button type="button" data-theme-toggle class="sr-header-control w-9 h-9 border flex items-center justify-center cursor-pointer transition-colors" aria-label="Перемкнути тему"></button>
+        <button type="button" data-cart-open class="sr-header-control inline-flex items-center whitespace-nowrap px-3.5 sm:px-4 py-2 border text-xs uppercase tracking-[0.14em] cursor-pointer transition-colors">
           <span>Кошик</span>
-          <span data-cart-count class="hidden ml-1.5 px-1.5 py-0.5 rounded-full bg-[#4A1C28] dark:bg-[#D9A86C] text-[#D9A86C] dark:text-[#36121C] text-[10px] font-bold">0</span>
+          <span data-cart-count class="hidden ml-1.5 px-1.5 py-0.5 bg-[#EDAFB8] text-[#2C3537] text-[10px] font-semibold">0</span>
         </button>
-        <button type="button" id="sr-mobile-toggle" class="md:hidden p-2 rounded-xl border border-[#DFD2C6] dark:border-[#3A2E31] text-stone-800 dark:text-stone-200 cursor-pointer" aria-expanded="false" aria-controls="sr-mobile-menu" aria-label="Меню">☰</button>
+        <button type="button" id="sr-mobile-toggle" class="sr-header-control md:hidden px-2.5 py-1.5 border text-sm cursor-pointer transition-colors" aria-expanded="false" aria-controls="sr-mobile-menu" aria-label="Меню">☰</button>
       </div>
     </div>
 
-    <div id="sr-mobile-menu" class="hidden md:hidden border-t border-[#EADFD5] dark:border-[#2E2527] bg-[#FBF8F4] dark:bg-[#181314] px-4 py-4 space-y-2">
-      <a href="index.html" class="block px-3 py-2 rounded-xl bg-[#F4EDE5] dark:bg-[#241D1F] font-semibold">Головна</a>
-      <a href="catalog.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Каталог</a>
-      <a href="planner.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Підбір і калькулятор</a>
-      <a href="about.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Про нас</a>
-      <a href="contacts.html" class="block px-3 py-2 rounded-xl hover:bg-[#F4EDE5] dark:hover:bg-[#241D1F]">Контакти</a>
+    <div id="sr-mobile-menu" class="hidden md:hidden border-t backdrop-blur-md px-6 py-5 space-y-3 text-xs uppercase tracking-[0.18em]">
+      <a href="index.html" class="block py-1.5 sr-header-accent font-semibold">Головна</a>
+      <a href="catalog.html" class="block py-1.5">Каталог</a>
+      <a href="planner.html" class="block py-1.5">Підбір і калькулятор</a>
+      <a href="about.html" class="block py-1.5">Про нас</a>
+      <a href="contacts.html" class="block py-1.5">Контакти</a>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- SPLIT BENTO HERO (Distinct Light Editorial Layout) -->
-    <section class="relative overflow-hidden py-14 lg:py-20 bg-gradient-to-b from-[#FBF8F4] via-[#F7EFE7] to-[#FBF8F4] dark:from-[#181314] dark:via-[#20181A] dark:to-[#181314]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#4A1C28]/10 dark:bg-[#D9A86C]/15 text-[#4A1C28] dark:text-[#D9A86C] border border-[#4A1C28]/20 dark:border-[#D9A86C]/30">
-            АВТОРСЬКІ СИРОВАРНІ ТА ВИНОРОБНІ УКРАЇНИ
-          </span>
-          <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#221A1B] dark:text-white">
-            Культура смаку: <span id="typed-somelia-sr" class="text-[#4A1C28] dark:text-[#D9A86C] italic">витримані сири й автохтони.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl">
-            Досліджуйте локальні терруари Карпат, Закарпаття, Полтавщини та Одещини. Підберіть ідеальну гастрономічну пару та розрахуйте дегустаційний сет з доставкою додому.
+  <!-- IRON GREY ATMOSPHERIC HERO -->
+  <div id="sr-hero-banner" class="relative overflow-hidden bg-[#394446] text-[#FAF6F2] min-h-[84vh] sm:min-h-[88vh] flex flex-col justify-between">
+    <div id="sr-hero-sentinel" class="absolute top-0 left-0 w-full h-10 pointer-events-none" aria-hidden="true"></div>
+    <img src="assets/images/hero_vineyard_sunset_hd.jpg" alt="Золотий захід сонця над зеленими рядами виноградників" width="1344" height="756" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[50%_45%]">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#242C2E]/65 via-[#2C3537]/20 to-[#242C2E]/65 pointer-events-none"></div>
+
+    <!-- Minimalist Centered Hero: Full-Scale SOMELIA Wordmark + Generous Centered Bottle Arch -->
+    <section class="relative z-20 flex-1 flex flex-col justify-center pt-[88px] sm:pt-[102px] pb-2" aria-label="Вітальний екран">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="hero-wordmark uppercase text-[#FAF6F2]/95 drop-shadow-[0_6px_24px_rgba(24,30,32,0.45)]">
+          SOMELIA
+        </h1>
+      </div>
+
+      <div class="mt-3 sm:mt-4 flex justify-center px-4 relative z-30">
+        <div class="nocturne-arch w-full max-w-[350px] sm:max-w-[410px] lg:max-w-[440px] pt-7 pb-6 px-6 sm:px-9 text-center border border-[#EDAFB8]/55">
+          <div id="sr-hero-bottle-3d" class="relative z-10 mx-auto w-56 sm:w-64 lg:w-72 h-[270px] sm:h-[315px] lg:h-[340px] mb-3 flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <img id="sr-hero-bottle-fallback" src="assets/images/bottle_hero.svg" alt="SOMELIA Grand Reserve 2021" width="240" height="560" class="absolute inset-0 w-full h-full object-contain hero-bottle-blend opacity-0 pointer-events-none transition-opacity duration-300">
+          </div>
+
+          <p class="relative z-10 min-h-[1.6em] text-xs sm:text-sm uppercase tracking-[0.2em] text-[#F7E1D7] mb-4 sm:mb-5">
+            <span id="typed-somelia-sr">українські автохтони й резерви.</span>
           </p>
 
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="planner.html" data-track="hero_start_wizard" class="btn-shimmer px-7 py-3.5 rounded-full bg-[#4A1C28] hover:bg-[#36121C] dark:bg-[#D9A86C] dark:hover:bg-[#C79357] text-[#FBF8F4] dark:text-[#36121C] font-bold text-sm sm:text-base shadow-lg transition-colors">Підібрати пару →</a>
-            <a href="catalog.html" data-track="hero_open_catalog" class="px-7 py-3.5 rounded-full border-2 border-[#4A1C28]/25 dark:border-[#D9A86C]/35 hover:border-[#4A1C28] dark:hover:border-[#D9A86C] text-[#4A1C28] dark:text-[#D9A86C] font-semibold text-sm sm:text-base transition-colors">Переглянути каталог</a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5D7CB] dark:border-[#32272A]">
-            <div>
-              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">98%</div>
-              <div class="text-xs text-stone-500 dark:text-stone-400">точність підбору пар</div>
-            </div>
-            <div>
-              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">18+</div>
-              <div class="text-xs text-stone-500 dark:text-stone-400">крафтових ферм</div>
-            </div>
-            <div>
-              <div class="font-serif font-bold text-2xl sm:text-3xl text-[#4A1C28] dark:text-[#D9A86C]">3 год</div>
-              <div class="text-xs text-stone-500 dark:text-stone-400">доставка в термобоксі</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Asymmetric Bento Collage -->
-        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
-          <div class="col-span-7 relative rounded-3xl overflow-hidden shadow-2xl border border-[#E5D7CB] dark:border-[#32272A] min-h-[340px]">
-            <picture>
-              <source srcset="assets/images/hero_wine_cheese.webp" type="image/webp">
-              <img src="assets/images/hero_wine_cheese.jpg" alt="Крафтовий сир і вино SOMELIA" width="900" height="700" fetchpriority="high" decoding="async" class="w-full h-full object-cover">
-            </picture>
-            <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-[#181314]/85 backdrop-blur-md border border-[#D9A86C]/35 text-white">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-[#D9A86C]">ДЕГУСТАЦІЯ ВЕЧОРА</div>
-              <div class="font-serif font-bold text-lg">Брі крафтовий &amp; Шардоне</div>
-            </div>
-          </div>
-          <div class="col-span-5 flex flex-col gap-4">
-            <div class="flex-1 rounded-3xl overflow-hidden shadow-lg border border-[#E5D7CB] dark:border-[#32272A]">
-              <img src="assets/images/cheese_hutsul.png" alt="Гуцульський овечий сир" width="500" height="400" class="w-full h-full object-cover">
-            </div>
-            <div class="flex-1 rounded-3xl overflow-hidden shadow-lg border border-[#E5D7CB] dark:border-[#32272A]">
-              <img src="assets/images/pairing_1.png" alt="Тельті-Курук Резерв" width="500" height="400" class="w-full h-full object-cover">
-            </div>
+          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="catalog.html" data-track="hero_open_catalog" class="btn-shimmer w-full sm:w-auto whitespace-nowrap px-6 py-3 bg-[#FAF6F2] hover:bg-[#EDAFB8] text-[#2C3537] text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+              До колекції ↗
+            </a>
+            <a href="planner.html" data-track="hero_start_wizard" class="w-full sm:w-auto whitespace-nowrap px-6 py-3 border border-[#EDAFB8]/55 hover:border-[#F7E1D7] text-[#FAF6F2] hover:text-[#EDAFB8] text-xs uppercase tracking-[0.18em] transition-colors">
+              Підібрати вино
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BURGUNDY TERROIR TICKER -->
-    <div class="bg-[#4A1C28] text-[#D9A86C] py-3 overflow-hidden border-y border-[#D9A86C]/25">
-      <div class="sr-marquee-track text-xs font-bold tracking-[0.22em] uppercase">
-        <span class="mx-6">Карпати • Овечі сири</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Закарпаття • Шардоне Резерв</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Одещина • Одеський Чорний</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Полтавщина • Козині ферми</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Бессарабія • Рислінг Амбер</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Карпати • Овечі сири</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Закарпаття • Шардоне Резерв</span>
-        <span class="opacity-40">◆</span>
-        <span class="mx-6">Одещина • Одеський Чорний</span>
-      </div>
-    </div>
+    <div class="h-12 sm:h-16 bg-gradient-to-b from-transparent to-[#FAF6F2] dark:to-[#202808] -mt-8 relative z-10 pointer-events-none"></div>
+  </div>
 
-    <!-- VALUE PROPOSITION -->
-    <section class="py-16 bg-[#F4EDE5] dark:bg-[#20191B] border-b border-[#E5D7CB] dark:border-[#32272A]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">01 • ТОЧНИЙ ПІДБІР</span>
-          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Match Score 50/30/20</h2>
-          <p class="text-sm text-stone-600 dark:text-stone-300">Підбираємо вино до сиру або сир до вина за балансом смаку, текстурою витримки та терруаром.</p>
-        </article>
-        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">02 • КОНФІГУРАТОР ПОДІЇ</span>
-          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Калькулятор + Доставка</h2>
-          <p class="text-sm text-stone-600 dark:text-stone-300">Точний розрахунок грамів сиру, пляшок вина, вибір дати й часу та оформлення доставки у термобоксі.</p>
-        </article>
-        <article class="sr-reveal p-6 rounded-3xl bg-white dark:bg-[#241D1F] border border-[#E5D7CB] dark:border-[#362B2E] shadow-sm">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">03 • СЕЗОННА КОЛЕКЦІЯ</span>
-          <h2 class="font-serif font-bold text-2xl mt-2 mb-2 text-[#4A1C28] dark:text-white">Зручний вибір і кошик</h2>
-          <p class="text-sm text-stone-600 dark:text-stone-300">Досліджуйте авторські позиції, фільтруйте за регіонами та миттєво додавайте улюблені сети до кошика.</p>
-        </article>
-      </div>
-    </section>
+  <main class="flex-1">
 
-    <!-- FEATURED PRODUCTS -->
-    <section class="py-20 bg-[#FBF8F4] dark:bg-[#181314]" aria-labelledby="sr-hits-title">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">ХІТИ ВІТРИНИ</span>
-            <h2 id="sr-hits-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#4A1C28] dark:text-white mt-1">Обрані крафтові позиції</h2>
+    <!-- 2. OUR BIG FIVE (Interactive Animated Wine Bottle Stage) -->
+    <section class="py-20 sm:py-24 bg-[#FAF6F2] dark:bg-[#202808]" aria-labelledby="sr-hits-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 bg-[#F7E1D7] dark:bg-[#33432B] border border-[#EDAFB8] dark:border-[#C4866D]/50 mb-3">
+            <span class="text-[10px] uppercase tracking-[0.26em] text-[#4A5759] dark:text-[#C4866D] font-medium">ОБРАНА КОЛЕКЦІЯ ВИН</span>
           </div>
-          <a href="catalog.html" class="text-sm font-bold text-[#4A1C28] dark:text-[#D9A86C] hover:underline">Усі 8 позицій каталогу →</a>
+          <h2 id="sr-hits-title" class="font-serif font-normal text-4xl sm:text-5xl text-[#2C3537] dark:text-[#F3E7D3]">
+            Наша п'ятірка
+          </h2>
         </div>
-        <div id="sr-home-featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
 
-    <!-- ASYMMETRIC BENTO GALLERY -->
-    <section class="py-20 bg-[#2A1118] text-white" aria-labelledby="sr-gal-title">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#D9A86C]">ГАЛЕРЕЯ ТЕРРУАРІВ</span>
-            <h2 id="sr-gal-title" class="font-serif font-bold text-3xl sm:text-4xl mt-2">Естетика українських сироварень і льохів</h2>
-          </div>
-          <a href="about.html" class="text-sm font-semibold text-[#D9A86C] hover:underline">Мапа 5 регіонів →</a>
+        <div id="sr-bigfive-stage" tabindex="0" class="relative select-none focus:outline-none" role="region" aria-roledescription="Карусель вин" aria-label="Колекція вин SOMELIA">
+          <button type="button" id="sr-bigfive-prev" class="bigfive-nav-zone bigfive-nav-zone--left group" aria-label="Попереднє вино">
+            <span class="bigfive-nav-btn" aria-hidden="true">←</span>
+          </button>
+
+          <div id="sr-home-featured-grid" class="bigfive-track relative w-full h-[420px] sm:h-[465px] overflow-hidden" aria-live="polite"></div>
+
+          <button type="button" id="sr-bigfive-next" class="bigfive-nav-zone bigfive-nav-zone--right group" aria-label="Наступне вино">
+            <span class="bigfive-nav-btn" aria-hidden="true">→</span>
+          </button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-          <a href="assets/images/wine_cellar.png" data-fancybox="somelia-sr-gallery" data-caption="Винний льох SOMELIA: витримка у дубових діжках" class="md:col-span-7 group relative overflow-hidden rounded-3xl h-80 md:h-[420px] border border-[#D9A86C]/25">
-            <img src="assets/images/wine_cellar.png" alt="Винний льох" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+        <div id="sr-bigfive-controls" class="mt-6 flex items-center justify-center">
+          <div id="sr-bigfive-dots" class="flex items-center gap-2" role="tablist" aria-label="Обрати пляшку"></div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="catalog.html" class="inline-flex items-center gap-3 pb-1 border-b border-[#4A5759] dark:border-[#DEC59E] text-xs uppercase tracking-[0.2em] font-medium text-[#4A5759] dark:text-[#DEC59E] hover:opacity-75 transition-opacity">
+            Переглянути всі 8 позицій винної колекції ↗
           </a>
-          <div class="md:col-span-5 grid grid-rows-2 gap-5 h-[420px]">
-            <a href="assets/images/grapes_vine.jpg" data-fancybox="somelia-sr-gallery" data-caption="Локальні виноградники Півдня України" class="group relative overflow-hidden rounded-3xl border border-[#D9A86C]/25">
-              <img src="assets/images/grapes_vine.jpg" alt="Виноградники України" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            </a>
-            <a href="assets/images/card_brie_chardonnay.jpg" data-fancybox="somelia-sr-gallery" data-caption="Дегустаційна подача Брі та Шардоне" class="group relative overflow-hidden rounded-3xl border border-[#D9A86C]/25">
-              <img src="assets/images/card_brie_chardonnay.jpg" alt="Подача сиру та вина" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDITORIAL 3-STOP WINE JOURNEY ("ПРО НАС") -->
+    <section id="sr-about-journey" class="relative py-20 sm:py-24 border-t border-[#4A5759]/15 dark:border-[#6A784D]/30 bg-[#FAF6F2] dark:bg-[#202808] overflow-hidden" aria-labelledby="sr-about-heading">
+      <!-- Hidden SVG Brush Masks for Organic Torn-Edge Photography -->
+      <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+        <defs>
+          <filter id="sr-brush-blur" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="0.022"/>
+          </filter>
+          <mask id="sr-about-mask-1" maskContentUnits="objectBoundingBox">
+            <rect x="0" y="0" width="1" height="1" fill="#000"/>
+            <path d="M0.11,0.09 Q0.24,0.03 0.40,0.08 T0.70,0.05 Q0.87,0.04 0.93,0.17 Q0.96,0.34 0.91,0.52 Q0.95,0.72 0.87,0.87 Q0.74,0.95 0.52,0.92 Q0.29,0.97 0.14,0.88 Q0.04,0.75 0.08,0.54 Q0.03,0.32 0.11,0.09 Z" fill="#fff" filter="url(#sr-brush-blur)"/>
+          </mask>
+          <mask id="sr-about-mask-2" maskContentUnits="objectBoundingBox">
+            <rect x="0" y="0" width="1" height="1" fill="#000"/>
+            <path d="M0.08,0.15 Q0.22,0.05 0.44,0.07 T0.79,0.09 Q0.94,0.12 0.93,0.30 Q0.97,0.52 0.89,0.74 Q0.93,0.91 0.77,0.93 Q0.53,0.96 0.31,0.91 Q0.11,0.95 0.07,0.80 Q0.04,0.57 0.08,0.36 Z" fill="#fff" filter="url(#sr-brush-blur)"/>
+          </mask>
+        </defs>
+      </svg>
+
+      <div class="about-ornament-rail pointer-events-none select-none absolute inset-y-0 left-0 w-8 sm:w-16 lg:w-24 xl:w-28 z-10" aria-hidden="true"></div>
+      <div class="about-ornament-rail about-ornament-rail--right pointer-events-none select-none absolute inset-y-0 right-0 w-8 sm:w-16 lg:w-24 xl:w-28 z-10" aria-hidden="true"></div>
+
+      <div class="max-w-6xl mx-auto px-11 sm:px-20 lg:px-32 xl:px-36">
+        <h2 id="sr-about-heading" class="font-serif font-normal text-3xl sm:text-5xl text-center text-[#2C3537] dark:text-[#F3E7D3] mb-12 sm:mb-16">
+          Про нас
+        </h2>
+
+        <div class="relative space-y-14 md:space-y-20">
+          <!-- Sweeping Desktop S-Curve Route SVG with Chapter Pin Dots -->
+          <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 1000 1080" preserveAspectRatio="none" aria-hidden="true">
+            <path class="about-route-line" d="M 605 110 C 495 140, 520 355, 290 425 C 125 475, 165 555, 420 630 C 710 715, 760 760, 605 835" vector-effect="non-scaling-stroke"/>
+            <circle class="about-route-dot" cx="605" cy="110" r="4"/>
+            <circle class="about-route-dot" cx="290" cy="425" r="4"/>
+            <circle class="about-route-dot" cx="605" cy="835" r="4"/>
+          </svg>
+
+          <!-- Stop 01: Photo Left, Text Right -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center relative">
+            <div class="md:col-span-6">
+              <a href="assets/images/about_vintage_press.jpg" data-fancybox="somelia-sr-gallery" data-caption="Традиційний дерев'яний прес і майстри виноробні" class="about-brush-frame group block">
+                <img src="assets/images/about_vintage_press.jpg" alt="Архівна світлина традиційного виноробного преса" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover object-top group-hover:scale-[1.03] transition-transform duration-700">
+              </a>
+            </div>
+            <div class="md:col-span-6 md:pl-10 relative">
+              <span class="pointer-events-none select-none font-serif italic text-[5.5rem] sm:text-[7.5rem] leading-none text-[#EDAFB8]/35 dark:text-[#C4866D]/20 absolute -top-9 sm:-top-11 left-0 md:left-8" aria-hidden="true">01</span>
+              <div class="relative z-10 pt-4 space-y-3.5">
+                <h3 class="font-serif text-2xl sm:text-3xl uppercase tracking-[0.06em] text-[#2C3537] dark:text-[#F3E7D3]">
+                  Терруари та лоза
+                </h3>
+                <p class="text-sm md:text-base leading-relaxed text-[#5C686A] dark:text-[#C5BFA8] max-w-md">
+                  Співпрацюємо з 18 незалежними виноробнями Одещини, Закарпаття, Бессарабії, Поділля та Київщини. Лише живі лози й чесний характер кожного схилу.
+                </p>
+                <div class="pt-1">
+                  <a href="about.html" class="about-chapter-link text-xs uppercase tracking-[0.18em] font-semibold text-[#4A5759] dark:text-[#DEC59E]">
+                    Детальніше про нас ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stop 02: Text Left, Photo Right (Photo Top on Mobile) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center relative">
+            <div class="md:col-span-6 order-2 md:order-1 md:pr-8 md:pl-10 relative">
+              <span class="pointer-events-none select-none font-serif italic text-[5.5rem] sm:text-[7.5rem] leading-none text-[#EDAFB8]/35 dark:text-[#C4866D]/20 absolute -top-9 sm:-top-11 left-0 md:left-8" aria-hidden="true">02</span>
+              <div class="relative z-10 pt-4 space-y-3.5">
+                <h3 class="font-serif text-2xl sm:text-3xl uppercase tracking-[0.06em] text-[#2C3537] dark:text-[#F3E7D3]">
+                  Спадщина ручного збору
+                </h3>
+                <p class="text-sm md:text-base leading-relaxed text-[#5C686A] dark:text-[#C5BFA8] max-w-md">
+                  Грона збираються вручну на світанку, без поспіху й масової механізації. Повага до традицій виноробства зберігає природну чистоту автохтонних сортів.
+                </p>
+                <div class="pt-1">
+                  <a href="catalog.html" class="about-chapter-link text-xs uppercase tracking-[0.18em] font-semibold text-[#4A5759] dark:text-[#DEC59E]">
+                    Переглянути колекцію ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 order-1 md:order-2">
+              <a href="assets/images/about_vintage_harvest.jpg" data-fancybox="somelia-sr-gallery" data-caption="Традиційний ручний збір винограду у дерев'яні діжки" class="about-brush-frame--alt group block">
+                <img src="assets/images/about_vintage_harvest.jpg" alt="Вінтажний ручний збір винограду у кошиках та діжках" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover group-hover:scale-[1.03] transition-transform duration-700">
+              </a>
+            </div>
+          </div>
+
+          <!-- Stop 03: Photo Left, Text Right -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center relative">
+            <div class="md:col-span-6">
+              <a href="assets/images/about_cellar_tasting.jpg" data-fancybox="somelia-sr-gallery" data-caption="Дегустація вина у витриманому винному погребі біля дубових бариків" class="about-brush-frame group block">
+                <img src="assets/images/about_cellar_tasting.jpg" alt="Винороб із келихом вина біля дубових бочок у льоху" width="900" height="720" loading="lazy" class="w-full aspect-[5/4] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700">
+              </a>
+            </div>
+            <div class="md:col-span-6 md:pl-10 relative">
+              <span class="pointer-events-none select-none font-serif italic text-[5.5rem] sm:text-[7.5rem] leading-none text-[#EDAFB8]/35 dark:text-[#C4866D]/20 absolute -top-9 sm:-top-11 left-0 md:left-8" aria-hidden="true">03</span>
+              <div class="relative z-10 pt-4 space-y-3.5">
+                <h3 class="font-serif text-2xl sm:text-3xl uppercase tracking-[0.06em] text-[#2C3537] dark:text-[#F3E7D3]">
+                  Витримка в дубі та подача
+                </h3>
+                <p class="text-sm md:text-base leading-relaxed text-[#5C686A] dark:text-[#C5BFA8] max-w-md">
+                  Повільне дозрівання у дубових бариках розкриває глибину букету, а наш цифровий сомельє допоможе підібрати точну пляшку й температуру подачі до вечора.
+                </p>
+                <div class="pt-1">
+                  <a href="planner.html" class="about-chapter-link text-xs uppercase tracking-[0.18em] font-semibold text-[#4A5759] dark:text-[#DEC59E]">
+                    Підібрати вино ↗
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="py-20 bg-[#F4EDE5] dark:bg-[#20191B]" aria-labelledby="sr-rev-title">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9A632C] dark:text-[#D9A86C]">ВІДГУКИ ГОСТЕЙ</span>
-          <h2 id="sr-rev-title" class="font-serif font-bold text-3xl sm:text-4xl text-[#4A1C28] dark:text-white mt-2">Враження наших гостей</h2>
+    <!-- 4. ASH GREY FRAMED FOLIO: TERROIR IN BOTTLE SILHOUETTES -->
+    <section class="py-16 sm:py-20 bg-[#B0C4B1]/55 dark:bg-[#33432B] border-y border-[#4A5759]/20" aria-labelledby="sr-folio-title">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="folio-frame bg-[#FAF6F2] dark:bg-[#202808] p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 text-center lg:text-left space-y-6">
+            <div class="inline-flex items-center gap-4">
+              <span class="w-16 h-16 rounded-full bg-[#F7E1D7] border border-[#EDAFB8] p-2 flex items-center justify-center shrink-0">
+                <img src="assets/images/somelia_sheep_icon.png" alt="Герб SOMELIA" width="56" height="56" class="w-full h-full object-contain">
+              </span>
+              <span class="text-[10px] uppercase tracking-[0.26em] text-[#4A5759] dark:text-[#C4866D]">АВТОРСЬКИЙ ЗНАК ТЕРРУАРУ</span>
+            </div>
+
+            <div>
+              <span class="text-xs uppercase tracking-[0.26em] text-[#4A5759] dark:text-[#DEC59E]">ГЕОГРАФІЯ ВИНА</span>
+              <h2 id="sr-folio-title" class="font-serif font-medium uppercase tracking-[0.06em] text-4xl sm:text-5xl text-[#2C3537] dark:text-[#F3E7D3] mt-2 leading-none">
+                SOMELIA<br>ТЕРРУАР
+              </h2>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] mt-3">
+                Одещина • Закарпаття • Бессарабія • Поділля • Київщина
+              </p>
+            </div>
+
+            <p class="text-sm md:text-base text-[#5C686A] dark:text-[#C5BFA8] leading-relaxed">
+              Кожен винний край віддає лозі власний рельєф: від вулканічних схилів Закарпаття до сонячних вапняків Причорномор'я.
+            </p>
+
+            <div class="pt-2 flex items-center justify-center lg:justify-start gap-4 text-xs uppercase tracking-[0.18em] text-[#4A5759] dark:text-[#DEC59E]">
+              <svg viewBox="0 0 120 72" class="w-24 h-14 text-[#4A5759]/80 dark:text-[#DEC59E]/80" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+                <path d="M10 34 L22 18 L48 14 L76 18 L104 28 L112 42 L94 56 L68 52 L48 62 L24 54 Z"/>
+                <circle cx="17" cy="44" r="2.2" fill="#EDAFB8"/>
+                <circle cx="38" cy="40" r="2.2" fill="#EDAFB8"/>
+                <circle cx="58" cy="24" r="2.2" fill="#EDAFB8"/>
+                <circle cx="64" cy="54" r="2.2" fill="#EDAFB8"/>
+                <circle cx="48" cy="58" r="2.2" fill="#EDAFB8"/>
+              </svg>
+              <span>5 виноробних регіонів України</span>
+            </div>
+          </div>
+
+          <!-- Right: 3 Stacked Horizontal Wine-Bottle Silhouette Cutouts -->
+          <div class="lg:col-span-7 space-y-5">
+            <svg class="w-0 h-0 absolute" aria-hidden="true">
+              <defs>
+                <clipPath id="sr-bottle-left" clipPathUnits="objectBoundingBox">
+                  <path d="M0.02 0.37 L0.08 0.37 L0.09 0.35 L0.22 0.35 C0.28 0.35, 0.31 0.14, 0.39 0.14 L0.96 0.14 C0.99 0.14, 1 0.24, 1 0.50 C1 0.76, 0.99 0.86, 0.96 0.86 L0.39 0.86 C0.31 0.86, 0.28 0.65, 0.22 0.65 L0.09 0.65 L0.08 0.63 L0.02 0.63 Z"/>
+                </clipPath>
+                <clipPath id="sr-bottle-right" clipPathUnits="objectBoundingBox">
+                  <path d="M0.98 0.37 L0.92 0.37 L0.91 0.35 L0.78 0.35 C0.72 0.35, 0.69 0.14, 0.61 0.14 L0.04 0.14 C0.01 0.14, 0 0.24, 0 0.50 C0 0.76, 0.01 0.86, 0.04 0.86 L0.61 0.86 C0.69 0.86, 0.72 0.65, 0.78 0.65 L0.91 0.65 L0.92 0.63 L0.98 0.63 Z"/>
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div class="group relative">
+              <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:translate-x-1" style="clip-path: url(#sr-bottle-left); -webkit-clip-path: url(#sr-bottle-left);">
+                <img src="assets/images/bottle_cutout_corks.jpg" alt="Винні корки українських вінтажів" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] text-right mt-1">
+                01 • Причорномор'я та Бессарабія
+              </div>
+            </div>
+
+            <div class="group relative">
+              <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:-translate-x-1" style="clip-path: url(#sr-bottle-right); -webkit-clip-path: url(#sr-bottle-right);">
+                <img src="assets/images/bottle_cutout_wine_ink.jpg" alt="Винна палітра та фактура" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] mt-1">
+                02 • Вулканічні схили Закарпаття
+              </div>
+            </div>
+
+            <div class="group relative">
+              <div class="w-full h-28 sm:h-32 overflow-hidden transition-transform duration-500 group-hover:translate-x-1" style="clip-path: url(#sr-bottle-left); -webkit-clip-path: url(#sr-bottle-left);">
+                <img src="assets/images/bottle_cutout_grapes.jpg" alt="Стиглі грона темного винограду" class="w-full h-full object-cover object-center">
+              </div>
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#5C686A] dark:text-[#C5BFA8] text-right mt-1">
+                03 • Поділля та Дніпровські кручі
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="swiper reviews-swiper pb-10">
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE AROMA ATLAS ("КОЛЕСО АРОМАТІВ") -->
+    <section id="sr-aroma-section" class="py-16 sm:py-20 bg-[#FAF6F2] dark:bg-[#202808] border-t border-[#4A5759]/15 dark:border-[#6A784D]/30" aria-labelledby="sr-aroma-title">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-[#4A5759] dark:text-[#DEC59E]">AROMA ATLAS</span>
+          <h2 id="sr-aroma-title" class="font-serif font-normal text-3xl sm:text-5xl text-[#2C3537] dark:text-[#F3E7D3] mt-1">
+            Колесо ароматів
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Interactive 5-Bouquet SVG Aroma Wheel in Rose & Sage Lines -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
+              <svg id="sr-aroma-wheel" viewBox="0 0 420 420" class="w-full h-full select-none overflow-visible" role="tablist" aria-label="Букети ароматів вина">
+                <!-- Decorative rose & sage orbital rings -->
+                <circle cx="210" cy="210" r="190" fill="none" stroke="rgba(176, 196, 177, 0.55)" stroke-width="1" stroke-dasharray="3 6"></circle>
+                <circle cx="210" cy="210" r="172" fill="none" stroke="rgba(237, 175, 184, 0.7)" stroke-width="1"></circle>
+                <circle cx="210" cy="210" r="148" fill="none" stroke="rgba(176, 196, 177, 0.35)" stroke-width="1" stroke-dasharray="2 5"></circle>
+                <circle cx="210" cy="210" r="96" fill="none" stroke="rgba(237, 175, 184, 0.45)" stroke-width="1"></circle>
+
+                <!-- Sector 1: Ягідний (Top) -->
+                <g class="aroma-sector" role="tab" tabindex="0" aria-selected="true" data-aroma="berry">
+                  <path class="aroma-sector-path" fill="rgba(237, 175, 184, 0.9)" stroke="#4A5759" stroke-width="1.5" d="M 108.9 70.9 A 172 172 0 0 1 311.1 70.9 L 247.6 158.2 A 64 64 0 0 0 172.4 158.2 Z"></path>
+                  <text class="aroma-sector-label font-serif" fill="#242C2E" x="210" y="92" text-anchor="middle" dominant-baseline="middle">Ягідний</text>
+                </g>
+
+                <!-- Sector 2: Квітковий (Upper Right) -->
+                <g class="aroma-sector" role="tab" tabindex="0" aria-selected="false" data-aroma="floral">
+                  <path class="aroma-sector-path" fill="rgba(247, 225, 215, 0.35)" stroke="#B0C4B1" stroke-width="1.35" d="M 311.1 70.9 A 172 172 0 0 1 373.6 263.1 L 270.9 229.8 A 64 64 0 0 0 247.6 158.2 Z"></path>
+                  <text class="aroma-sector-label font-serif" fill="#4A5759" x="325" y="172" text-anchor="middle" dominant-baseline="middle">Квітковий</text>
+                </g>
+
+                <!-- Sector 3: Пряний (Lower Right) -->
+                <g class="aroma-sector" role="tab" tabindex="0" aria-selected="false" data-aroma="spicy">
+                  <path class="aroma-sector-path" fill="rgba(247, 225, 215, 0.35)" stroke="#B0C4B1" stroke-width="1.35" d="M 373.6 263.1 A 172 172 0 0 1 210.0 382.0 L 210.0 274.0 A 64 64 0 0 0 270.9 229.8 Z"></path>
+                  <text class="aroma-sector-label font-serif" fill="#4A5759" x="282" y="309" text-anchor="middle" dominant-baseline="middle">Пряний</text>
+                </g>
+
+                <!-- Sector 4: Мінеральний (Lower Left) -->
+                <g class="aroma-sector" role="tab" tabindex="0" aria-selected="false" data-aroma="mineral">
+                  <path class="aroma-sector-path" fill="rgba(247, 225, 215, 0.35)" stroke="#B0C4B1" stroke-width="1.35" d="M 210.0 382.0 A 172 172 0 0 1 46.4 263.1 L 149.1 229.8 A 64 64 0 0 0 210.0 274.0 Z"></path>
+                  <text class="aroma-sector-label font-serif" fill="#4A5759" x="138" y="309" text-anchor="middle" dominant-baseline="middle">Мінеральний</text>
+                </g>
+
+                <!-- Sector 5: Дубовий (Upper Left) -->
+                <g class="aroma-sector" role="tab" tabindex="0" aria-selected="false" data-aroma="oaky">
+                  <path class="aroma-sector-path" fill="rgba(247, 225, 215, 0.35)" stroke="#B0C4B1" stroke-width="1.35" d="M 46.4 263.1 A 172 172 0 0 1 108.9 70.9 L 172.4 158.2 A 64 64 0 0 0 149.1 229.8 Z"></path>
+                  <text class="aroma-sector-label font-serif" fill="#4A5759" x="95" y="172" text-anchor="middle" dominant-baseline="middle">Дубовий</text>
+                </g>
+
+                <!-- Center Temperature Medallion -->
+                <circle cx="210" cy="210" r="58" class="aroma-center-circle" fill="#FAF6F2" stroke="#EDAFB8" stroke-width="1.5"></circle>
+                <text x="210" y="196" text-anchor="middle" class="aroma-center-caption" fill="#5C686A">ПОДАЧА</text>
+                <text id="aroma-wheel-temp" x="210" y="220" text-anchor="middle" class="aroma-center-temp font-serif" fill="#2C3537">8–10°C</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Split-Collage Stage with Macro Aroma Photo Background -->
+          <div id="aroma-stage" data-active-aroma="berry" class="lg:col-span-7 flex flex-col overflow-hidden border border-[#B0C4B1] dark:border-[#6A784D]/40 bg-[#FAF6F2] dark:bg-[#202808]" role="tabpanel" aria-live="polite">
+            <!-- Top Editorial Header Bar (Wine Name & Bouquet Above Bottle — Zero Overlap) -->
+            <div class="bg-[#FAF6F2]/95 dark:bg-[#202808]/95 border-b border-[#4A5759]/15 dark:border-[#6A784D]/35 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <span id="aroma-wine-name" class="inline-block px-3.5 py-1.5 bg-[#242C2E] dark:bg-[#33432B] text-[#FAF6F2] border border-transparent dark:border-[#C4866D]/50 font-serif text-lg sm:text-2xl tracking-wide shadow-sm">
+                Піно Нуар Розе 2023
+              </span>
+              <span id="aroma-bouquet-pill" class="inline-block px-3.5 py-1.5 bg-[#F7E1D7] dark:bg-[#DEC59E] text-[#242C2E] text-xs uppercase tracking-[0.18em] font-semibold border border-[#EDAFB8]/70">
+                ягідний
+              </span>
+            </div>
+
+            <!-- Middle Split-Collage Stage (Macro Photo Backdrop + Unobstructed Studio Bottle) -->
+            <div class="relative flex-1 min-h-[340px] sm:min-h-[390px] overflow-hidden">
+              <!-- Left Aroma Photo Accent Slice -->
+              <div class="absolute inset-y-0 left-0 w-[11%] overflow-hidden pointer-events-none">
+                <img id="aroma-bg-strip" src="assets/images/aroma_berry.jpg" alt="Макро текстура ягідного аромату" class="w-full h-full object-cover object-left transition-all duration-500">
+              </div>
+
+              <!-- Clean Vertical Editorial Band -->
+              <div class="absolute inset-y-0 left-[11%] w-[26%] bg-[#FAF6F2] dark:bg-[#202808] pointer-events-none"></div>
+
+              <!-- Main Full-Bleed Macro Aroma Photo Background -->
+              <div class="absolute inset-y-0 left-[37%] right-0 overflow-hidden pointer-events-none">
+                <img id="aroma-bg-main" src="assets/images/aroma_berry.jpg" alt="Ароматичний профіль букету" class="w-full h-full object-cover object-center transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#242C2E]/25 via-transparent to-transparent"></div>
+              </div>
+
+              <!-- Overlapping Studio Wine Bottle (Fully Visible) -->
+              <div class="absolute left-[14%] sm:left-[18%] top-[7%] h-[76%] z-20 flex flex-col items-center pointer-events-none">
+                <img id="aroma-bottle-img" src="assets/images/bottle_rose_studio.svg" alt="Піно Нуар Розе 2023" class="h-full w-auto object-contain drop-shadow-[0_18px_28px_rgba(36,44,46,0.28)] transition-all duration-500">
+                <span class="mt-1.5 text-[9px] uppercase tracking-[0.24em] text-[#4A5759] dark:text-[#C5BFA8] bg-[#FAF6F2]/80 dark:bg-[#202808]/80 px-1.5">@SOMELIA.CRAFT</span>
+              </div>
+            </div>
+
+            <!-- Bottom Tasting Notes, Serving Temperature & Quick Cart Bar -->
+            <div id="aroma-info-bar" class="relative z-30 bg-[#FAF6F2]/95 dark:bg-[#202808]/95 backdrop-blur-md border-t border-[#4A5759]/15 dark:border-[#6A784D]/35 px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs uppercase tracking-[0.18em] text-[#4A5759] dark:text-[#C4866D]">
+                  Ноти смаку • <span id="aroma-wine-meta">Поділля • Розе сухе</span>
+                </div>
+                <p id="aroma-notes" class="font-serif text-lg sm:text-xl text-[#2C3537] dark:text-[#F3E7D3] mt-0.5 truncate">
+                  Лісова суниця, червона смородина, рожевий грейпфрут
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="px-3.5 py-1.5 border border-[#EDAFB8]/80 dark:border-[#C4866D]/40 bg-[#F7E1D7]/55 dark:bg-[#33432B] text-center">
+                  <div class="text-[10px] uppercase tracking-[0.16em] text-[#5C686A] dark:text-[#C5BFA8]">Температура</div>
+                  <div id="aroma-temp" class="font-serif text-base sm:text-lg text-[#2C3537] dark:text-[#F3E7D3]">8–10°C</div>
+                </div>
+                <button type="button" id="aroma-add-cart" class="px-4 py-2.5 bg-[#4A5759] hover:bg-[#394446] dark:bg-[#DEC59E] dark:hover:bg-[#C4866D] text-[#FAF6F2] dark:text-[#202808] text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer">
+                  У кошик +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ARCHITECTURAL 3-COLUMN ATELIER TRIPTYCH ("ІНСТРУМЕНТИ СОМЕЛЬЄ") -->
+    <section class="py-16 sm:py-20 bg-[#FAF6F2] dark:bg-[#202808] border-t border-[#4A5759]/15 dark:border-[#6A784D]/30" aria-labelledby="sr-atelier-title">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-10">
+          <h2 id="sr-atelier-title" class="font-serif font-normal text-3xl sm:text-4xl text-[#2C3537] dark:text-[#F3E7D3]">Інструменти сомельє</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 01: Wine Sommelier Match Score -->
+          <a href="planner.html" class="atelier-card group flex flex-col items-center justify-between text-center p-8 sm:p-10 bg-[#F7E1D7]/55 dark:bg-[#2A3622] border border-[#EDAFB8]/75 dark:border-[#C4866D]/35">
+            <div class="flex flex-col items-center space-y-4">
+              <span class="font-mono text-xs tracking-[0.22em] text-[#4A5759] dark:text-[#C4866D]">01</span>
+              <span class="w-12 h-12 rounded-full bg-[#FAF6F2] dark:bg-[#202808] border border-[#EDAFB8]/80 flex items-center justify-center text-[#4A5759] dark:text-[#C4866D]">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M8 3h8l-1 6a4 4 0 0 1-3 3.8A4 4 0 0 1 9 9L8 3z"/>
+                  <path d="M12 13v8M8.5 21h7"/>
+                </svg>
+              </span>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-[#2C3537] dark:text-[#F3E7D3] leading-snug">Сомельє-підбір вина</h3>
+            </div>
+            <div class="w-full pt-5 mt-7 border-t border-[#4A5759]/15 dark:border-[#C4866D]/30 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#4A5759] dark:text-[#C4866D]">
+              <span>Match Score</span>
+              <span class="group-hover:translate-x-1 transition-transform">↗</span>
+            </div>
+          </a>
+
+          <!-- Card 02 (Featured): Wine Tasting Calculator -->
+          <a href="planner.html#sr-calculator" class="atelier-card atelier-card--featured group flex flex-col items-center justify-between text-center p-8 sm:p-10 bg-[#4A5759] dark:bg-[#33432B] text-[#FAF6F2] border border-[#EDAFB8]/60">
+            <div class="relative z-10 flex flex-col items-center space-y-4">
+              <span class="font-mono text-xs tracking-[0.22em] text-[#EDAFB8]">02</span>
+              <span class="w-12 h-12 rounded-full bg-[#F7E1D7] text-[#2C3537] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="1"/>
+                  <line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/><line x1="8" y1="16" x2="15" y2="16"/>
+                </svg>
+              </span>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-[#FAF6F2] leading-snug">Калькулятор дегустації</h3>
+            </div>
+            <div class="relative z-10 w-full pt-5 mt-7 border-t border-[#FAF6F2]/20 flex items-center justify-center">
+              <span class="px-4 py-2 bg-[#F7E1D7] text-[#2C3537] text-xs uppercase tracking-[0.18em] font-semibold group-hover:bg-[#EDAFB8] transition-colors">
+                Розрахувати ↗
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 03: Ukrainian Wine Collection -->
+          <a href="catalog.html" class="atelier-card group flex flex-col items-center justify-between text-center p-8 sm:p-10 bg-[#B0C4B1]/30 dark:bg-[#33432B] border border-[#B0C4B1] dark:border-[#6A784D]/40">
+            <div class="flex flex-col items-center space-y-4">
+              <span class="font-mono text-xs tracking-[0.22em] text-[#4A5759] dark:text-[#DEC59E]">03</span>
+              <span class="w-12 h-12 rounded-full bg-[#FAF6F2] dark:bg-[#202808] border border-[#B0C4B1] dark:border-[#6A784D]/50 flex items-center justify-center text-[#4A5759] dark:text-[#DEC59E]">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
+                </svg>
+              </span>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-[#2C3537] dark:text-[#F3E7D3] leading-snug">Колекція українських вин</h3>
+            </div>
+            <div class="w-full pt-5 mt-7 border-t border-[#4A5759]/15 dark:border-[#6A784D]/35 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#4A5759] dark:text-[#DEC59E]">
+              <span>До каталогу</span>
+              <span class="group-hover:translate-x-1 transition-transform">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GUEST IMPRESSIONS -->
+    <section class="py-20 bg-[#FAF6F2] dark:bg-[#202808]" aria-labelledby="sr-rev-title">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[#4A5759]/18 dark:border-[#6A784D]/35">
+          <div>
+            <span class="text-xs uppercase tracking-[0.26em] text-[#4A5759] dark:text-[#DEC59E]">ВРАЖЕННЯ ГОСТЕЙ</span>
+            <h2 id="sr-rev-title" class="font-serif font-normal text-3xl sm:text-4xl text-[#2C3537] dark:text-[#F3E7D3] mt-1">Голос винних вечорів</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-[#5C686A] dark:text-[#C5BFA8]">Перевірені відгуки гостей і сомельє</span>
+        </div>
+
+        <div class="swiper reviews-swiper pb-12">
           <div id="sr-reviews-wrapper" class="swiper-wrapper"></div>
           <div class="swiper-pagination"></div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- MULTI-COLUMN BURGUNDY FOOTER -->
-  <footer class="bg-[#1B0D11] text-stone-300 py-12 border-t border-[#4A1C28]" role="contentinfo">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs">
-      <div class="space-y-2.5">
-        <div class="flex items-center gap-2.5">
-          <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="30" height="30" class="w-7 h-7">
-          <span class="font-serif font-bold text-xl text-[#D9A86C]">SOMELIA Craft</span>
+  <!-- IRON GREY FOOTER -->
+  <footer class="bg-[#374244] dark:bg-[#202808] text-[#DEDBD2] dark:text-[#F3E7D3] py-14 border-t border-[#EDAFB8]/35 dark:border-[#6A784D]/50" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 items-start text-xs md:text-sm">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-[#FAF6F2]/95 p-1 flex items-center justify-center shrink-0">
+            <img src="assets/images/somelia_sheep_icon.png" alt="SOMELIA" width="28" height="28" class="w-full h-full object-contain">
+          </span>
+          <div class="font-serif text-2xl tracking-[0.16em] uppercase text-[#F7E1D7]">SOMELIA <span class="italic normal-case text-lg text-[#EDAFB8]">Craft</span></div>
         </div>
-        <p class="text-stone-400 leading-relaxed max-w-xs">Авторська платформа українського крафтового сиру та локального вина.</p>
+        <p class="text-[#DEDBD2]/85 leading-relaxed max-w-sm">
+          Авторська платформа українського крафтового вина та автохтонних терруарів. Естетика виноробства від Закарпаття до Причорномор'я.
+        </p>
       </div>
-      <div class="space-y-2">
-        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Навігація</div>
-        <div class="flex flex-wrap gap-x-5 gap-y-2">
-          <a href="index.html" class="hover:text-[#D9A86C]">Головна</a>
-          <a href="catalog.html" class="hover:text-[#D9A86C]">Каталог</a>
-          <a href="planner.html" class="hover:text-[#D9A86C]">Підбір і калькулятор</a>
-          <a href="about.html" class="hover:text-[#D9A86C]">Про нас</a>
-          <a href="contacts.html" class="hover:text-[#D9A86C]">Контакти</a>
+      <div class="md:col-span-4 space-y-3">
+        <div class="text-xs font-medium uppercase tracking-[0.22em] text-[#EDAFB8]">Навігація</div>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.14em]">
+          <a href="index.html" class="hover:text-[#F7E1D7]">Головна</a>
+          <a href="catalog.html" class="hover:text-[#F7E1D7]">Каталог</a>
+          <a href="planner.html" class="hover:text-[#F7E1D7]">Підбір</a>
+          <a href="about.html" class="hover:text-[#F7E1D7]">Про нас</a>
+          <a href="contacts.html" class="hover:text-[#F7E1D7]">Контакти</a>
         </div>
       </div>
-      <div class="space-y-1.5 md:text-right">
-        <div class="text-[11px] font-bold uppercase tracking-widest text-[#D9A86C]">Дегустаційний простір</div>
-        <p class="text-stone-400">м. Київ, вул. Спаська, 12 • Щодня 10:00–21:00</p>
-        <p class="text-stone-500 pt-1">© 2026 SOMELIA Craft • Русинчук Юлія (ПП-25)</p>
+      <div class="md:col-span-3 space-y-2 md:text-right">
+        <div class="text-xs font-medium uppercase tracking-[0.22em] text-[#EDAFB8]">Винний дім</div>
+        <p class="text-[#DEDBD2]/90">м. Київ, вул. Спаська, 12 • 10:00–21:00</p>
+        <p class="text-[#B0C4B1] pt-1">© 2026 SOMELIA Craft • Русинчук Юлія (ПП-25)</p>
       </div>
     </div>
   </footer>
 
   <!-- CART DRAWER -->
-  <div id="sr-cart-drawer" class="sr-drawer-backdrop fixed inset-0 z-[1000] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex justify-end" role="dialog" aria-modal="true" aria-label="Кошик замовлення" aria-hidden="true">
-    <div class="sr-drawer-panel w-full max-w-md bg-white dark:bg-[#241D1F] h-full shadow-2xl flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300">
+  <div id="sr-cart-drawer" class="sr-drawer-backdrop fixed inset-0 z-[1000] bg-black/65 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 flex justify-end" role="dialog" aria-modal="true" aria-label="Кошик замовлення" aria-hidden="true">
+    <div class="sr-drawer-panel w-full max-w-md bg-[#FAF6F2] dark:bg-[#33432B] h-full shadow-2xl border-l border-[#B0C4B1] dark:border-[#6A784D]/50 flex flex-col justify-between p-7 transform translate-x-full transition-transform duration-300">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
-          <h2 class="font-serif font-bold text-xl text-[#4A1C28] dark:text-[#D9A86C]">Ваш дегустаційний кошик</h2>
-          <button type="button" id="sr-cart-close" class="w-8 h-8 rounded-full border border-stone-300 dark:border-stone-700 cursor-pointer" aria-label="Закрити кошик">✕</button>
+        <div class="flex items-center justify-between pb-4 border-b border-[#4A5759]/18 dark:border-[#6A784D]/35">
+          <h2 class="font-serif text-2xl text-[#4A5759] dark:text-[#DEC59E]">Винний кошик</h2>
+          <button type="button" id="sr-cart-close" class="w-8 h-8 border border-[#4A5759]/30 dark:border-[#6A784D]/50 cursor-pointer text-xs" aria-label="Закрити кошик">✕</button>
         </div>
-        <div id="sr-cart-items" class="mt-4 space-y-3 max-h-[62vh] overflow-y-auto"></div>
-        <p id="sr-cart-notice" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold"></p>
+        <div id="sr-cart-items" class="mt-5 space-y-3 max-h-[60vh] overflow-y-auto"></div>
+        <p id="sr-cart-notice" class="hidden mt-4 p-3.5 border border-[#B0C4B1] bg-[#F7E1D7] dark:bg-[#33432B] text-[#2C3537] dark:text-[#DEC59E] text-xs font-medium"></p>
       </div>
-      <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
-        <div class="flex items-center justify-between text-base font-bold">
-          <span>Разом:</span>
-          <span id="sr-cart-total" class="font-serif text-xl text-[#4A1C28] dark:text-[#D9A86C]">0 грн</span>
+      <div class="pt-5 border-t border-[#4A5759]/18 dark:border-[#6A784D]/35 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="uppercase tracking-[0.16em] text-xs text-[#5C686A] dark:text-[#C5BFA8]">Разом</span>
+          <span id="sr-cart-total" class="font-serif text-2xl text-[#4A5759] dark:text-[#DEC59E]">0 грн</span>
         </div>
-        <button type="button" id="sr-cart-checkout" class="w-full py-3 rounded-xl bg-[#4A1C28] dark:bg-[#D9A86C] text-white dark:text-[#36121C] font-bold text-sm cursor-pointer disabled:opacity-50">Оформити замовлення</button>
+        <button type="button" id="sr-cart-checkout" class="w-full py-3.5 bg-[#4A5759] hover:bg-[#394446] dark:bg-[#DEC59E] text-[#FAF6F2] dark:text-[#202808] text-xs uppercase tracking-[0.18em] font-semibold cursor-pointer disabled:opacity-45 transition-colors">Оформити замовлення ↗</button>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer crossorigin="anonymous"></script>
+  <script src="js/hero-bottle-3d.js?v=20261214a" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
   <script src="js/layout.js" defer></script>
-  <script src="js/catalog.js" defer></script>
+  <script src="js/catalog.js?v=20261211a" defer></script>
   <script src="js/analytics.js" defer></script>
   <script>
+    window.setTimeout(function () {
+      if (!window.__somelia3DReady) {
+        const fallbackImg = document.getElementById('sr-hero-bottle-fallback');
+        if (fallbackImg && fallbackImg.style.display !== 'none') {
+          fallbackImg.classList.remove('opacity-0');
+        }
+      }
+    }, 2600);
     document.addEventListener('DOMContentLoaded', function () {
       if (typeof Typed !== 'undefined' && document.getElementById('typed-somelia-sr')) {
         new Typed('#typed-somelia-sr', {
-          strings: ['витримані сири й автохтони.', 'карпатські та одеські терруари.', 'ідеальна пара до вечора.'],
-          typeSpeed: 50,
-          backSpeed: 28,
+          strings: ['українські автохтони й резерви.', 'одеські та закарпатські терруари.', 'ідеальне вино до вечора.'],
+          typeSpeed: 46,
+          backSpeed: 26,
           backDelay: 2200,
           loop: true
         });
       }
       if (typeof Fancybox !== 'undefined') {
-        Fancybox.bind('[data-fancybox="somelia-sr-gallery"]', {});
+        Fancybox.bind('[data-fancybox="somelia-sr-gallery"]', { animated: true });
       }
     });
   </script>

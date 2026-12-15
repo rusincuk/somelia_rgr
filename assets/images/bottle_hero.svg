@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 560" role="img" aria-label="SOMELIA Reserve 2021">
+  <defs>
+    <linearGradient id="glassHero" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#222C2D"/>
+      <stop offset="18%" stop-color="#4A5759"/>
+      <stop offset="42%" stop-color="#313B3D"/>
+      <stop offset="76%" stop-color="#192122"/>
+      <stop offset="90%" stop-color="#607170"/>
+      <stop offset="100%" stop-color="#1A2223"/>
+    </linearGradient>
+    <linearGradient id="liquidAsh" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A5759"/>
+      <stop offset="40%" stop-color="#8FA696"/>
+      <stop offset="78%" stop-color="#586A66"/>
+      <stop offset="100%" stop-color="#323D3E"/>
+    </linearGradient>
+    <linearGradient id="foilIron" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#303A3C"/>
+      <stop offset="32%" stop-color="#829492"/>
+      <stop offset="65%" stop-color="#4A5759"/>
+      <stop offset="100%" stop-color="#273031"/>
+    </linearGradient>
+    <linearGradient id="labelPetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DEDBD2"/>
+      <stop offset="35%" stop-color="#FAF6F2"/>
+      <stop offset="75%" stop-color="#F7E1D7"/>
+      <stop offset="100%" stop-color="#D7CFC7"/>
+    </linearGradient>
+    <linearGradient id="specLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <radialGradient id="baseShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#151B1C" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#151B1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="120" cy="536" rx="68" ry="11" fill="url(#baseShadow)"/>
+  <path d="M97 22 L143 22 L144 38 L141 44 L141 132 C141 162, 182 182, 182 232 L182 512 C182 526, 168 532, 120 532 C72 532, 58 526, 58 512 L58 232 C58 182, 99 162, 99 132 L99 44 L96 38 Z" fill="url(#glassHero)"/>
+  <path d="M62 246 C62 204, 100 185, 103 158 L137 158 C140 185, 178 204, 178 246 L178 508 C178 518, 162 524, 120 524 C78 524, 62 518, 62 508 Z" fill="url(#liquidAsh)" opacity="0.42"/>
+  <path d="M97 22 L143 22 L144 38 L141 44 L141 106 L99 106 L99 44 L96 38 Z" fill="url(#foilIron)"/>
+  <rect x="96" y="34" width="48" height="5" rx="1" fill="#EDAFB8" opacity="0.72"/>
+  <rect x="99" y="103" width="42" height="3" fill="#222B2C" opacity="0.55"/>
+  <path d="M72 232 C74 195, 104 176, 105 142 L111 142 C110 176, 82 195, 80 232 L80 516 L72 514 Z" fill="url(#specLine)"/>
+  <path d="M167 236 L167 512 L162 514 L162 236 C162 206, 146 190, 136 168 L140 165 C152 188, 167 204, 167 236 Z" fill="#FFFFFF" opacity="0.16"/>
+
+  <rect x="64" y="274" width="112" height="176" rx="1.5" fill="url(#labelPetal)"/>
+  <rect x="69" y="280" width="102" height="164" fill="none" stroke="#B0C4B1" stroke-width="1"/>
+  <circle cx="120" cy="309" r="13" fill="none" stroke="#4A5759" stroke-width="0.9"/>
+  <path d="M113 313 C116 303, 124 303, 127 313 M117 307 L120 301 L123 307" fill="none" stroke="#EDAFB8" stroke-width="1.2"/>
+  <text x="120" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="2.2" fill="#2C3537">SOMELIA</text>
+  <line x1="86" y1="358" x2="154" y2="358" stroke="#EDAFB8" stroke-width="0.9"/>
+  <text x="120" y="376" text-anchor="middle" font-family="Georgia, serif" font-size="9" letter-spacing="2.6" fill="#4A5759">GRAND RESERVE</text>
+  <text x="120" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#5C686A">Terroir d'Ukraine</text>
+  <text x="120" y="427" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2" fill="#4A5759">2021</text>
+  <path d="M74 516 C92 508, 148 508, 166 516" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+</svg>
